@@ -40,6 +40,12 @@ class LockRuleTest {
         assertEquals(Triple(at(16, 50), 3, Alarms.PRE), Triple(e.at, e.prayer, e.kind))
     }
 
+    @Test fun midnightRefreshesTheDayAfterIsha() {
+        val next = DayTimes(date.plusDays(1), listOf(at(5), at(6, 30), at(12), at(15), at(17), at(18, 30)).map { it.plusDays(1) })
+        val e = Alarms.nextEvent(listOf(day, next), at(23), 0, 0, 0)!!
+        assertEquals(Triple(at(0).plusDays(1), -1, Alarms.LOCK), Triple(e.at, e.prayer, e.kind))
+    }
+
     @Test fun loggedPrayerDoesNotLock() {
         assertEquals(-1, Lock.activeIndex(day, at(15, 30), intArrayOf(0, 0, St.LATE, 0, 0), 0))
         assertEquals(4, Lock.activeIndex(day, at(23), none, 0))

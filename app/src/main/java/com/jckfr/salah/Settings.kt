@@ -282,6 +282,7 @@ fun SettingsScreen(p: Prefs, version: Int, bump: () -> Unit) {
             if (!exactOk) Item(Icons.Outlined.Alarm, stringResource(R.string.exact_title), stringResource(R.string.exact_sub), alert = true) {
                 ctx.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:${ctx.packageName}")))
             }
+            Toggle(Icons.Outlined.Notifications, stringResource(R.string.status_toggle), stringResource(R.string.status_toggle_sub), p.statusBar) { p.statusBar = it; bump() }
             Item(Icons.Outlined.MusicNote, stringResource(R.string.adhan_sound), soundNames[SOUNDS.indexOf(p.sound).coerceAtLeast(0)]) { dialog = "sound" }
             Item(Icons.Outlined.Notifications, stringResource(R.string.pre_reminder),
                 if (p.preReminder == 0) stringResource(R.string.off) else stringResource(R.string.minutes_before, minutes(p.preReminder))) { dialog = "pre" }

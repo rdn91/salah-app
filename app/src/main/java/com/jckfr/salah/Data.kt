@@ -47,6 +47,8 @@ class Prefs(ctx: Context) {
 
     /** "" follows the phone; "en" or "ar" overrides it. */
     var lang: String get() = sp.getString("lang", "")!!; set(v) = sp.edit().putString("lang", v).apply()
+    /** Always-on notification with the next prayer. */
+    var statusBar: Boolean get() = sp.getBoolean("status_bar", true); set(v) = sp.edit().putBoolean("status_bar", v).apply()
     var onboarded: Boolean get() = sp.getBoolean("onboarded", false); set(v) = sp.edit().putBoolean("onboarded", v).apply()
 
     /** Khatm (reading the whole Quran): ayahs read so far, 0..[Khatm.TOTAL]; -1 = none started. */

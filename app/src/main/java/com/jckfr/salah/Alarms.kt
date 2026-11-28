@@ -21,6 +21,7 @@ import android.media.session.PlaybackState
 import android.net.Uri
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
 import android.text.format.DateFormat
@@ -54,6 +55,7 @@ object Alarms {
                 )
             }
         } + Ev(Instant.ofEpochMilli(snoozeUntil).atZone(now.zone), -1, LOCK, now.toLocalDate()) + // "remind me later" is over
+            days.map { Ev(it.date.atStartOfDay(now.zone), -1, LOCK, it.date) } + // midnight: the day's tally starts over
             days.filter { readAt >= 0 }.map { Ev(it.date.atStartOfDay(now.zone).plusMinutes(readAt.toLong()), -1, READ, it.date) }
         return events.filter { it.at.isAfter(now) }.minWithOrNull(compareBy({ it.at }, { it.kind }))
     }
@@ -64,8 +66,7 @@ object Alarms {
         val am = ctx.getSystemService(AlarmManager::class.java)
         val now = ZonedDateTime.now()
         val days = (-1L..1L).mapNotNull { p.day(now.toLocalDate().plusDays(it)) }
-        val reading = p.khatmPos in 0 until Khatm.TOTAL
-        val next = nextEvent(days, now, p.preReminder, if (p.lockEnabled) p.lockDelay else 0, p.snoozeUntil, if (reading) p.readAt else -1) ?: return
+        val next = nextEvent(days, now, p.preReminder, if (p.lockEnabled) p.lockDelay else 0, p.snoozeUntil, p.readAt) ?: return
         val pi = PendingIntent.getBroadcast(
             ctx, 0,
             Intent(ctx, AlarmReceiver::class.java)
@@ -101,6 +102,7 @@ object Alarms {
             // Silent: AdhanService plays the adhan itself, so notification sound limits can't cut it short.
             NotificationChannel(CH_ADHAN, ctx.getString(R.string.ch_adhan), NotificationManager.IMPORTANCE_HIGH).apply { setSound(null, null) },
             NotificationChannel(CH_REMIND, ctx.getString(R.string.ch_reminders), NotificationManager.IMPORTANCE_HIGH),
+            NotificationChannel(CH_STATUS, ctx.getString(R.string.ch_status), NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false) },
         ))
         // Older builds played the adhan through one notification channel per sound.
         nm.notificationChannels.filter { it.id.startsWith("adhan_v1_") }.forEach { nm.deleteNotificationChannel(it.id) }
@@ -127,17 +129,23 @@ object Alarms {
         return b.build()
     }
 
-    /** Evening nudge to read today's part of the khatm; quiet once it's done. */
+    /** Ayahs left in today's khatm portion, or null when no khatm is running. */
+    fun quranLeft(ctx: Context): Int? {
+        val p = Prefs(ctx)
+        if (p.khatmPos !in 0 until Khatm.TOTAL) return null
+        return (Khatm.dailyGoal(p.khatmDays) - (LogDb.get(ctx).reading()[LocalDate.now()] ?: 0)).coerceAtLeast(0)
+    }
+
+    /** Daily nudge to read today's part of the khatm, or to start one; quiet once today's part is done. */
     fun remindQuran(context: Context) {
         val ctx = context.localized()
-        val p = Prefs(ctx)
-        val left = Khatm.dailyGoal(p.khatmDays) - (LogDb.get(ctx).reading()[LocalDate.now()] ?: 0)
-        if (p.khatmPos !in 0 until Khatm.TOTAL || left <= 0) return
+        val left = quranLeft(ctx)
+        if (left == 0) return
         channels(ctx)
         val n = NotificationCompat.Builder(ctx, CH_REMIND)
             .setSmallIcon(R.drawable.ic_notify)
             .setContentTitle(ctx.getString(R.string.n_read_title))
-            .setContentText(ctx.resources.getQuantityString(R.plurals.n_read_text, left, left))
+            .setContentText(if (left == null) ctx.getString(R.string.n_read_start) else ctx.resources.getQuantityString(R.plurals.n_read_text, left, left))
             .setContentIntent(openApp(ctx, tab = 1))
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
@@ -146,12 +154,47 @@ object Alarms {
     }
 
     private const val READ_ID = 50
+    private const val STATUS_ID = 60
+
+    /** The always-on notification: next prayer with a countdown, today's tally, streak and Quran. */
+    fun status(context: Context) {
+        val ctx = context.localized()
+        val p = Prefs(ctx)
+        val nm = NotificationManagerCompat.from(ctx)
+        val now = ZonedDateTime.now()
+        val next = p.next(now)
+        if (!p.statusBar || next == null) { nm.cancel(STATUS_ID); return }
+        channels(ctx)
+        val log = LogDb.get(ctx).all()
+        val today = log[now.toLocalDate()] ?: IntArray(5)
+        val streak = Stats.streaks(log, now.toLocalDate()).first
+        val lines = listOfNotNull(
+            ctx.getString(R.string.st_today, today.count(Stats::prayed)),
+            if (streak > 0) ctx.resources.getQuantityString(R.plurals.streak_days, streak, streak) else null,
+            quranLeft(ctx)?.let { if (it == 0) ctx.getString(R.string.st_quran_done) else ctx.resources.getQuantityString(R.plurals.n_read_text, it, it) },
+        )
+        val b = NotificationCompat.Builder(ctx, CH_STATUS)
+            .setSmallIcon(R.drawable.ic_notify)
+            .setContentTitle(ctx.getString(R.string.st_title, ctx.prayerName(next.first), ctx.hm(next.second)))
+            .setContentText(lines.joinToString(" · "))
+            .setWhen(next.second.toInstant().toEpochMilli()).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
+            .setContentIntent(openApp(ctx))
+            .setOngoing(true).setSilent(true).setOnlyAlertOnce(true)
+            .setCategory(NotificationCompat.CATEGORY_STATUS)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+        // The prayer that's running and not logged yet gets a one-tap "I prayed".
+        p.day(now.toLocalDate())?.current(now)?.takeIf { it >= 0 && today[it] == St.NONE }?.let {
+            b.addAction(0, ctx.getString(R.string.i_prayed_name, ctx.prayerName(it)), broadcast(ctx, AlarmReceiver.ACTION_MARK, it, now.toLocalDate()))
+        }
+        try { nm.notify(STATUS_ID, b.build()) } catch (_: SecurityException) { /* notifications not granted */ }
+    }
 
     fun soundUri(ctx: Context, sound: String): Uri =
         if (sound == "default") Settings.System.DEFAULT_NOTIFICATION_URI else Uri.parse("android.resource://${ctx.packageName}/raw/$sound")
 
     private const val CH_ADHAN = "adhan"
     private const val CH_REMIND = "reminders"
+    private const val CH_STATUS = "status"
 }
 
 class AlarmReceiver : BroadcastReceiver() {
@@ -209,13 +252,18 @@ class AdhanService : Service() {
     private var session: MediaSession? = null
     private var focus: AudioFocusRequest? = null
     private var oldVolume = -1
+    private var screen: PowerManager.WakeLock? = null
     private var startedAt = 0L
     private var prayer = 0
     private var date = LocalDate.now()
 
     private val keys = object : BroadcastReceiver() {
-        // The first seconds hold our own volume change and the screen waking for the block screen.
-        override fun onReceive(c: Context, i: Intent) { if (SystemClock.elapsedRealtime() - startedAt > 3000) stopSelf() }
+        override fun onReceive(c: Context, i: Intent) {
+            if (SystemClock.elapsedRealtime() - startedAt < 3000) return // our own volume change
+            // Another app nudging a volume to the same level isn't a key press.
+            if (i.action == VOLUME_CHANGED && i.getIntExtra(VOLUME_NEW, 0) == i.getIntExtra(VOLUME_OLD, 0)) return
+            stopSelf()
+        }
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -234,12 +282,19 @@ class AdhanService : Service() {
             runCatching { am.setStreamVolume(AudioManager.STREAM_ALARM, am.getStreamMaxVolume(AudioManager.STREAM_ALARM), 0) }
         }
         if (focus == null) focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(attrs)
-            .setOnAudioFocusChangeListener { if (it == AudioManager.AUDIOFOCUS_LOSS || it == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) stopSelf() } // e.g. a call
+            .setOnAudioFocusChangeListener {
+                when (it) {
+                    AudioManager.AUDIOFOCUS_LOSS -> stopSelf()
+                    AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> player?.pause() // e.g. a call: carry on after it
+                    AudioManager.AUDIOFOCUS_GAIN -> player?.start()
+                }
+            }
             .build().also(am::requestAudioFocus)
         player?.release()
         player = runCatching {
             MediaPlayer().apply {
                 setAudioAttributes(attrs)
+                setWakeMode(this@AdhanService, PowerManager.PARTIAL_WAKE_LOCK) // the CPU may not sleep mid-adhan
                 setDataSource(this@AdhanService, Alarms.soundUri(this@AdhanService, Prefs(this@AdhanService).sound))
                 setOnCompletionListener { stopSelf() }
                 setOnErrorListener { _, _, _ -> stopSelf(); true }
@@ -248,10 +303,15 @@ class AdhanService : Service() {
             }
         }.getOrElse { stopSelf(); return START_NOT_STICKY }
         startedAt = SystemClock.elapsedRealtime()
+        // The screen stays on until the adhan ends, so the screen going off means the power button, not the timeout.
+        @Suppress("DEPRECATION")
+        if (screen == null) screen = getSystemService(PowerManager::class.java)
+            .newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP, "salah:adhan")
+            .apply { acquire(15 * 60_000L) }
 
         if (session == null) {
             ContextCompat.registerReceiver(this, keys, IntentFilter().apply {
-                addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON); addAction("android.media.VOLUME_CHANGED_ACTION")
+                addAction(Intent.ACTION_SCREEN_OFF); addAction(VOLUME_CHANGED)
             }, ContextCompat.RECEIVER_NOT_EXPORTED)
             session = MediaSession(this, "adhan").apply {
                 // Volume keys come here, even with the screen off, instead of changing the volume.
@@ -269,6 +329,7 @@ class AdhanService : Service() {
     override fun onDestroy() {
         playing = false
         player?.release()
+        screen?.takeIf { it.isHeld }?.release()
         session?.let { it.release(); unregisterReceiver(keys) }
         val am = getSystemService(AudioManager::class.java)
         focus?.let(am::abandonAudioFocusRequest)
@@ -283,5 +344,8 @@ class AdhanService : Service() {
 
     companion object {
         @Volatile var playing = false
+        private const val VOLUME_CHANGED = "android.media.VOLUME_CHANGED_ACTION"
+        private const val VOLUME_NEW = "android.media.EXTRA_VOLUME_STREAM_VALUE"
+        private const val VOLUME_OLD = "android.media.EXTRA_PREV_VOLUME_STREAM_VALUE"
     }
 }

@@ -6,6 +6,9 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.PowerManager
 import android.provider.Settings
 import android.telecom.TelecomManager
 import android.view.KeyEvent
@@ -92,33 +95,70 @@ object Lock {
         try { ctx.startActivity(detail) } catch (_: Exception) { ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
     }
 
-    /** Puts the block screen up if a prayer is due. The running accessibility service is what lets it start from the background. */
+    /** Puts the block screen up if a prayer is due, and keeps it up. The running accessibility service is what lets it start from the background. */
     fun show(ctx: Context) {
+        LockService.watch()
         val i = activePrayer(ctx)
-        if (i < 0 || !serviceOn(ctx)) return
-        val mode = ctx.getSystemService(AudioManager::class.java).mode
-        // Never cover a call, ringing included: some phones ring from a package that isn't the default dialer.
-        if (mode == AudioManager.MODE_RINGTONE || mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION) return
+        if (i < 0 || !serviceOn(ctx) || inCall(ctx)) return
         ctx.startActivity(Intent(ctx, LockActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK).putExtra("prayer", i))
     }
+
+    /** Never cover a call, ringing included: some phones ring from a package that isn't the default dialer. */
+    private fun inCall(ctx: Context): Boolean {
+        val mode = ctx.getSystemService(AudioManager::class.java).mode
+        return mode == AudioManager.MODE_RINGTONE || mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION
+    }
 }
 
-/** Watches which app comes to the foreground; nothing else is read. Any app but calls and system screens brings the block back. */
+/**
+ * Watches which app comes to the foreground; nothing else is read. Any app but calls and Salah itself brings the block back,
+ * and while a prayer is due it checks every [TICK_MS] too: Android can refuse a start just after Home is pressed.
+ */
 class LockService : AccessibilityService() {
+    private val handler = Handler(Looper.getMainLooper())
+    /** The app underneath; the shade and system dialogs float over it and don't count. */
+    private var app: String? = null
+    private var watching = false
+
+    private val tick = object : Runnable {
+        override fun run() {
+            if (Lock.activePrayer(this@LockService) < 0) { watching = false; return }
+            val awake = getSystemService(PowerManager::class.java).isInteractive // never wake a sleeping screen over and over
+            if (awake && app?.let(::allowed) == false) Lock.show(this@LockService)
+            handler.postDelayed(this, TICK_MS)
+        }
+    }
+
+    override fun onServiceConnected() { instance = this; start() }
+
+    override fun onDestroy() { instance = null; handler.removeCallbacks(tick); super.onDestroy() }
+
+    private fun start() { if (!watching) { watching = true; handler.post(tick) } }
+
     override fun onAccessibilityEvent(e: AccessibilityEvent) {
         if (e.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = e.packageName?.toString() ?: return
-        if (pkg == packageName || pkg in ALLOWED || pkg == getSystemService(TelecomManager::class.java)?.defaultDialerPackage ||
-            pkg == Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)?.substringBefore('/')) return
-        Lock.show(this)
+        if (pkg in OVERLAYS) return
+        app = pkg
+        if (!allowed(pkg)) Lock.show(this)
     }
+
+    private fun allowed(pkg: String) = pkg == packageName || pkg in ALLOWED ||
+        pkg == getSystemService(TelecomManager::class.java)?.defaultDialerPackage ||
+        pkg == Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)?.substringBefore('/')
 
     override fun onInterrupt() = Unit
 
-    private companion object {
-        val ALLOWED = setOf(
-            "android", "com.android.systemui", "com.android.phone", "com.android.server.telecom", "com.android.emergency",
+    companion object {
+        private const val TICK_MS = 1500L
+        private var instance: LockService? = null
+        /** Called on the main thread whenever a block may be due. */
+        fun watch() { instance?.start() }
+
+        private val OVERLAYS = setOf("android", "com.android.systemui")
+        private val ALLOWED = setOf(
+            "com.android.phone", "com.android.server.telecom", "com.android.emergency",
             "com.android.permissioncontroller", "com.google.android.permissioncontroller",
         )
     }
@@ -134,7 +174,7 @@ class LockActivity : ComponentActivity() {
             override fun handleOnBackPressed() = Unit // the block stays until they choose
         })
         val prayer = intent.getIntExtra("prayer", 0).coerceIn(PRAYERS.indices)
-        setContent { LockScreen(prayer, onClose = { stopAdhan(); finish() }) }
+        setContent { LockScreen(prayer, onPrayed = { stopAdhan(); finish() }, onLater = ::finish) }
     }
 
     private fun stopAdhan() = stopService(Intent(this, AdhanService::class.java))
@@ -155,7 +195,7 @@ private val LockColors = darkColorScheme(
 )
 
 @Composable
-private fun LockScreen(prayer: Int, onClose: () -> Unit) {
+private fun LockScreen(prayer: Int, onPrayed: () -> Unit, onLater: () -> Unit) {
     val ctx = LocalContext.current
     val p = remember { Prefs(ctx) }
     val dua = remember { LockContent.duas(ctx).random() }
@@ -207,12 +247,12 @@ private fun LockScreen(prayer: Int, onClose: () -> Unit) {
                     LogDb.get(ctx).set(LocalDate.now(), prayer, St.ON_TIME)
                     androidx.core.app.NotificationManagerCompat.from(ctx).cancel(Alarms.id(prayer))
                     PrayerWidget.update(ctx)
-                    onClose()
+                    onPrayed()
                 }, Modifier.fillMaxWidth().height(52.dp)) { Text(stringResource(R.string.i_prayed_wallahi), style = MaterialTheme.typography.titleMedium) }
                 TextButton(onClick = {
                     p.snoozeUntil = System.currentTimeMillis() + p.snoozeMin * 60_000L
                     Alarms.schedule(ctx) // comes back when the snooze ends, even if they never switch apps
-                    onClose()
+                    onLater() // the adhan plays on
                 }, Modifier.fillMaxWidth().height(48.dp)) { Text(stringResource(R.string.remind_in, p.snoozeMin)) }
             }
         }

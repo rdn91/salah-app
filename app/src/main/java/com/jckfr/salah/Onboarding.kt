@@ -29,6 +29,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -44,6 +45,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -55,8 +57,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import android.widget.FrameLayout
 
-/** Four steps: welcome and language, location, the adhan's permission, and the phone block. */
+/** Five steps: welcome and language, location, the adhan's permission, the phone block, and the home screen widget. */
 @Composable
 fun Onboarding(p: Prefs, version: Int, onChange: () -> Unit) {
     val ctx = LocalContext.current
@@ -64,10 +68,12 @@ fun Onboarding(p: Prefs, version: Int, onChange: () -> Unit) {
     val notif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { step = 3 }
     val finish = { p.onboarded = true; onChange() }
     val blockOn = remember(version) { Lock.serviceOn(ctx) }
+    val widgetOn = remember(version) { PrayerWidget.added(ctx) }
+    var pinFailed by rememberSaveable { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 24.dp)) {
         Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            repeat(4) {
+            repeat(5) {
                 Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp))
                     .background(if (it <= step) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant))
             }
@@ -87,10 +93,21 @@ fun Onboarding(p: Prefs, version: Int, onChange: () -> Unit) {
                     Badge(Icons.Outlined.NotificationsActive)
                     Heading(R.string.ob_adhan, R.string.ob_adhan_body)
                 }
-                else -> {
+                3 -> {
                     Badge(Icons.Outlined.Lock)
                     Heading(R.string.ob_block, R.string.ob_block_body)
                     if (blockOn) Done(stringResource(R.string.ob_block_on)) else BlockSteps(ctx)
+                }
+                else -> {
+                    Badge(Icons.Outlined.Widgets)
+                    Heading(R.string.ob_widget, R.string.ob_widget_body)
+                    // The real widget, drawn from the same RemoteViews the launcher gets.
+                    AndroidView({ PrayerWidget.views(it).apply(it, FrameLayout(it)) }, Modifier.fillMaxWidth().height(170.dp))
+                    when {
+                        widgetOn -> Done(stringResource(R.string.ob_widget_on))
+                        pinFailed -> Text(stringResource(R.string.ob_widget_manual), style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
         }
@@ -101,15 +118,21 @@ fun Onboarding(p: Prefs, version: Int, onChange: () -> Unit) {
                         2 -> if (Build.VERSION.SDK_INT >= 33 &&
                             ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
                         ) notif.launch(Manifest.permission.POST_NOTIFICATIONS) else step = 3
-                        3 -> finish()
+                        4 -> if (widgetOn || pinFailed) finish() else pinFailed = !PrayerWidget.requestPin(ctx)
                         else -> step++
                     }
                 },
                 Modifier.fillMaxWidth().height(52.dp), enabled = step != 1 || p.lat != null,
             ) {
-                Text(stringResource(when (step) { 0 -> R.string.ob_start; 2 -> R.string.ob_allow; 3 -> R.string.ob_finish; else -> R.string.ob_continue }))
+                Text(stringResource(when {
+                    step == 0 -> R.string.ob_start
+                    step == 2 -> R.string.ob_allow
+                    step == 4 && !widgetOn && !pinFailed -> R.string.ob_add_widget
+                    step == 4 -> R.string.ob_finish
+                    else -> R.string.ob_continue
+                }))
             }
-            if (step >= 2 && !(step == 3 && blockOn)) TextButton(onClick = { if (step == 2) step = 3 else finish() }, Modifier.fillMaxWidth()) {
+            if (step >= 2 && !(step == 3 && blockOn) && !(step == 4 && (widgetOn || pinFailed))) TextButton(onClick = { if (step == 4) finish() else step++ }, Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.not_now))
             }
         }

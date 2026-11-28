@@ -4,6 +4,7 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
+import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
 import android.widget.RemoteViews
@@ -28,10 +29,24 @@ class PrayerWidget : AppWidgetProvider() {
             else -> 0xFFF2ECE0.toInt()
         }
 
+        /** Refreshes everything that shows the day at a glance: this widget and the always-on notification. */
         fun update(context: Context) {
+            Alarms.status(context)
             val mgr = AppWidgetManager.getInstance(context)
             val ids = mgr.getAppWidgetIds(ComponentName(context, PrayerWidget::class.java))
-            if (ids.isEmpty()) return
+            if (ids.isNotEmpty()) mgr.updateAppWidget(ids, views(context))
+        }
+
+        fun added(ctx: Context) = AppWidgetManager.getInstance(ctx).getAppWidgetIds(ComponentName(ctx, PrayerWidget::class.java)).isNotEmpty()
+
+        /** Asks the launcher to place the widget; false when it can't, so the user adds it by hand. */
+        fun requestPin(ctx: Context): Boolean {
+            val mgr = AppWidgetManager.getInstance(ctx)
+            val preview = Bundle().apply { putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW, views(ctx)) } // today's times, not the blank layout
+            return mgr.isRequestPinAppWidgetSupported && mgr.requestPinAppWidget(ComponentName(ctx, PrayerWidget::class.java), preview, null)
+        }
+
+        fun views(context: Context): RemoteViews {
             val ctx = context.localized()
             val p = Prefs(ctx)
             val log = LogDb.get(ctx).all()
@@ -72,7 +87,7 @@ class PrayerWidget : AppWidgetProvider() {
             }
 
             v.setOnClickPendingIntent(R.id.widget_root, Alarms.openApp(ctx))
-            mgr.updateAppWidget(ids, v)
+            return v
         }
     }
 }
