@@ -29,7 +29,9 @@ No account, no ads, no tracking. Everything is calculated and stored on your pho
 
 ## Install
 
-Download the latest APK from the [Releases page](../../releases) and open it on your phone. Android asks you to allow installs from that source the first time.
+**[Download page with install steps](https://rdn91.github.io/salah-app)** (English and Arabic), or grab the APK straight from [the latest release](https://github.com/rdn91/salah-app/releases/latest/download/salah.apk).
+
+Google Play Protect may block the install, because the block screen uses an Accessibility service and Google blocks sideloaded apps that ask for one. The download page shows how to pause Play Protect for the install and turn it back on afterwards.
 
 Requires Android 8.0 or newer.
 

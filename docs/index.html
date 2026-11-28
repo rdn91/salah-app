@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salah for Android</title>
+<meta name="description" content="A free prayer app that puts your phone down at the adhan. No ads, no account, no tracking.">
+<meta property="og:title" content="Salah for Android">
+<meta property="og:description" content="Free. No ads. No account. Puts your phone down at the adhan until you pray.">
+<meta property="og:image" content="https://rdn91.github.io/salah-app/mosque.png">
+<link rel="icon" href="mosque.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif:wght@400;600&family=Noto+Sans:wght@400;600&display=swap">
+<style>
+  :root { --hero:#0f3d33; --deep:#0a2c25; --cream:#f2ece0; --muted:#b9cdc5; --gold:#c9a24a; --line:rgba(242,236,224,.14); }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--hero); color:var(--cream); font:17px/1.55 "Noto Sans", system-ui, sans-serif; }
+  [dir=rtl] body { font-family:"Noto Naskh Arabic", "Noto Sans", sans-serif; font-size:19px; }
+  main { max-width:620px; margin:0 auto; padding:24px 16px 64px; }
+  .lang { display:flex; justify-content:flex-end; }
+  .lang button { background:none; border:1px solid var(--line); color:var(--muted); border-radius:20px; padding:6px 14px; font:inherit; font-size:15px; cursor:pointer; }
+  header { text-align:center; padding:8px 0 28px; }
+  header img { width:120px; height:auto; }
+  h1 { font:600 44px/1.1 "Noto Serif", serif; margin:10px 0 6px; }
+  h2 { font:600 24px/1.3 "Noto Serif", serif; margin:36px 0 12px; }
+  .tag { color:var(--gold); font:20px/1.4 "Noto Serif", serif; margin:0; }
+  [dir=rtl] h1, [dir=rtl] h2, [dir=rtl] .tag { font-family:"Noto Naskh Arabic", serif; }
+  .free { color:var(--muted); margin:10px 0 0; font-size:15px; }
+  .dl { display:block; text-align:center; background:var(--gold); color:var(--deep); text-decoration:none; font-weight:600; font-size:20px; padding:18px; border-radius:14px; margin:8px 0 6px; }
+  .small { text-align:center; color:var(--muted); font-size:14px; margin:0 0 32px; }
+  ol { list-style:none; padding:0; margin:0; counter-reset:s; }
+  ol > li { counter-increment:s; position:relative; padding:14px 0 14px 48px; border-top:1px solid var(--line); }
+  [dir=rtl] ol > li { padding:14px 48px 14px 0; }
+  ol > li::before { content:counter(s); position:absolute; left:0; top:13px; width:32px; height:32px; border-radius:50%; background:var(--deep); color:var(--gold); text-align:center; line-height:32px; font-weight:600; }
+  [dir=rtl] ol > li::before { left:auto; right:0; }
+  b { color:#fff; }
+  .path { background:var(--deep); border-radius:6px; padding:1px 6px; }
+  details { border-top:1px solid var(--line); padding:12px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color:var(--muted); margin:8px 0 0; }
+  .shots { display:flex; gap:10px; overflow-x:auto; padding:28px 0 8px; scroll-snap-type:x mandatory; }
+  .shots img { height:340px; border-radius:14px; scroll-snap-align:start; }
+  footer { text-align:center; color:var(--muted); font-size:14px; margin-top:32px; }
+  footer a { color:var(--gold); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang"><button id="toggle" type="button">العربية</button></div>
+
+  <section data-lang="en">
+    <header>
+      <img src="mosque.png" alt="">
+      <h1>Salah</h1>
+      <p class="tag">puts your phone down for you at the adhan</p>
+      <p class="free">Free. No ads. No account. No tracking. Nothing to buy.</p>
+    </header>
+
+    <a class="dl" href="https://github.com/rdn91/salah-app/releases/latest/download/salah.apk">Download Salah for Android</a>
+    <p class="small">Android 8 or newer · about 7 MB · always the newest version</p>
+
+    <h2>How to install</h2>
+    <ol>
+      <li>Tap <b>Download</b> above, then open the file when it finishes (from the notification, or <span class="path">Files → Downloads</span>).</li>
+      <li>If Android asks, allow your browser to <b>install unknown apps</b>, then tap <b>Install</b>.</li>
+      <li>If you see <b>"More details"</b>, tap it, then <b>Install anyway</b>. Done, skip to step 6.</li>
+      <li>If it says the app was <b>blocked</b> with no "Install anyway", pause Play Protect for a minute:
+        open the <b>Play Store</b> → tap your <b>profile picture</b> (top right) → <b>Play Protect</b> → <b>⚙ settings</b> (top right) → turn off <b>Scan apps with Play Protect</b>. Then open the file again and install.</li>
+      <li><b>Turn Play Protect back on</b> in the same place. Please don't skip this: it protects you from real harmful apps.</li>
+      <li>Open Salah and follow the setup. If the switch for the block screen is greyed out: <span class="path">Settings → Apps → Salah → ⋮ → Allow restricted settings</span>, then try again.</li>
+    </ol>
+
+    <h2>Why does Android warn me?</h2>
+    <details open>
+      <summary>Is it safe?</summary>
+      <p>Salah isn't on the Play Store yet, and its block screen uses Android's Accessibility feature to bring you back if you leave during prayer time. Google blocks apps from outside the Play Store that ask for Accessibility, because scam apps misuse it. Salah only uses it to see which app is open while a prayer is due. The full source code is public, so anyone can check every line.</p>
+    </details>
+    <details>
+      <summary>What does it do?</summary>
+      <p>At the adhan the full call to prayer plays and your phone pauses until you mark that you prayed. Busy? "Remind me in 10 minutes" brings it back. It tracks your prayers week by week, helps you read the whole Quran a little each day, and shows your next prayer on a widget and in the notification bar. English and Arabic.</p>
+    </details>
+    <details>
+      <summary>Why is it free?</summary>
+      <p>It's made for the ummah, to help each of us stop missing prayers. No pay walls, nothing in return. If it helps you, share it.</p>
+    </details>
+  </section>
+
+  <section data-lang="ar" dir="rtl" hidden>
+    <header>
+      <img src="mosque.png" alt="">
+      <h1>صلاة</h1>
+      <p class="tag">يضع هاتفك جانبًا عنك عند الأذان</p>
+      <p class="free">مجاني. بلا إعلانات ولا حساب ولا تتبع. لا شيء للشراء.</p>
+    </header>
+
+    <a class="dl" href="https://github.com/rdn91/salah-app/releases/latest/download/salah.apk">حمّل تطبيق صلاة لأندرويد</a>
+    <p class="small">أندرويد 8 أو أحدث · حوالي 7 ميغابايت · دائمًا أحدث إصدار</p>
+
+    <h2>طريقة التثبيت</h2>
+    <ol>
+      <li>اضغط <b>تحميل</b> في الأعلى، ثم افتح الملف عند انتهاء التحميل (من الإشعار، أو من <span class="path">الملفات ← التنزيلات</span>).</li>
+      <li>إذا طلب أندرويد ذلك، اسمح للمتصفح <b>بتثبيت التطبيقات غير المعروفة</b>، ثم اضغط <b>تثبيت</b>.</li>
+      <li>إذا ظهر <b>«مزيد من التفاصيل»</b>، اضغط عليه ثم <b>التثبيت على أي حال</b>. انتهيت، انتقل إلى الخطوة 6.</li>
+      <li>إذا ظهر أن التطبيق <b>محظور</b> بدون خيار «التثبيت على أي حال»، أوقف Play Protect لدقيقة:
+        افتح <b>متجر Play</b> ← اضغط <b>صورة حسابك</b> (أعلى الشاشة) ← <b>Play Protect</b> ← <b>⚙ الإعدادات</b> ← أوقف <b>فحص التطبيقات باستخدام Play Protect</b>. ثم افتح الملف مرة أخرى وثبّته.</li>
+      <li><b>أعد تشغيل Play Protect</b> من المكان نفسه. لا تتجاوز هذه الخطوة، فهي تحميك من التطبيقات الضارة الحقيقية.</li>
+      <li>افتح صلاة واتبع خطوات الإعداد. إذا كان مفتاح شاشة الحظر رماديًا: <span class="path">الإعدادات ← التطبيقات ← صلاة ← ⋮ ← السماح بالإعدادات المقيدة</span>، ثم حاول مرة أخرى.</li>
+    </ol>
+
+    <h2>لماذا يحذرني أندرويد؟</h2>
+    <details open>
+      <summary>هل التطبيق آمن؟</summary>
+      <p>صلاة ليس على متجر Play بعد، وشاشة الحظر فيه تستخدم ميزة «تسهيل الاستخدام» في أندرويد لتعيدك إليها إذا خرجت وقت الصلاة. تحظر Google التطبيقات من خارج المتجر التي تطلب هذه الميزة لأن تطبيقات الاحتيال تسيء استخدامها. صلاة يستخدمها فقط لمعرفة التطبيق المفتوح عند حلول وقت الصلاة. الكود المصدري كاملًا منشور للجميع، ويمكن لأي أحد مراجعة كل سطر.</p>
+    </details>
+    <details>
+      <summary>ماذا يفعل التطبيق؟</summary>
+      <p>عند الأذان يُرفع الأذان كاملًا ويتوقف هاتفك حتى تسجّل أنك صليت. مشغول؟ «ذكّرني بعد 10 دقائق» يعيده إليك. يتابع صلواتك أسبوعًا بعد أسبوع، ويساعدك على ختم القرآن قليلًا كل يوم، ويعرض صلاتك القادمة في أداة على الشاشة وفي شريط الإشعارات. بالعربية والإنجليزية.</p>
+    </details>
+    <details>
+      <summary>لماذا هو مجاني؟</summary>
+      <p>صُنع للأمة، ليساعد كل واحد منا على ألا تفوته صلاة. بلا اشتراكات ولا مقابل. إن نفعك فشاركه، صدقة جارية.</p>
+    </details>
+  </section>
+
+  <div class="shots">
+    <img src="screenshots/today.png" alt="Today's prayer times">
+    <img src="screenshots/progress.png" alt="Weekly progress">
+    <img src="screenshots/quran.png" alt="Quran reading plan">
+    <img src="screenshots/today-arabic.png" alt="The app in Arabic">
+  </div>
+
+  <footer>
+    Open source · <a href="https://github.com/rdn91/salah-app">Source code</a> · <a href="https://github.com/rdn91/salah-app/releases">All versions</a>
+  </footer>
+</main>
+<script>
+  const btn = document.getElementById('toggle');
+  function show(lang) {
+    document.querySelectorAll('[data-lang]').forEach(s => s.hidden = s.dataset.lang !== lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    btn.textContent = lang === 'ar' ? 'English' : 'العربية';
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  btn.onclick = () => show(document.documentElement.lang === 'ar' ? 'en' : 'ar');
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  show(saved || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en'));
+</script>
+</body>
+</html>
