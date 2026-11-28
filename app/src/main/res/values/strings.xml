@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keep the keys and array sizes the same in values/ and values-ar/; ResourceArraysTest checks it. -->
+<resources>
+    <string name="app_name">Salah</string>
+    <string name="lock_service_label">Salah prayer lock</string>
+    <string name="lock_service_desc">Pauses your phone at prayer time until you tap I prayed or Remind me later. Calls stay open. It only reads which app is in the foreground; no screen content is read or stored.</string>
+    <string name="widget_desc">Next prayer, today\'s prayers and your streak</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_quran">Quran</string>
+    <string name="tab_qibla">Qibla</string>
+    <string name="tab_progress">Progress</string>
+    <string name="tab_settings">Settings</string>
+    <string name="next_prayer">Next prayer</string>
+    <string name="at_time">at %1$s</string>
+    <string name="at_time_tomorrow">at %1$s tomorrow</string>
+    <string name="dur_hm">%1$dh %2$dm</string>
+    <string name="dur_ms">%1$dm %2$ds</string>
+    <string name="dur_s">%1$ds</string>
+    <string name="polar">Prayer times can\'t be calculated here today (polar day or night)</string>
+    <string name="day_line_desc">Today\'s prayers from Fajr to Isha, with now marked</string>
+    <string name="block_setup_title">Prayer block needs one more step</string>
+    <string name="block_setup_body">Turn on Salah prayer lock in Accessibility so your phone pauses at each prayer</string>
+    <string name="today">Today</string>
+    <string name="prev_day">Previous day</string>
+    <string name="next_day">Next day</string>
+    <string name="prayed_of_five">%1$d of 5 prayed</string>
+    <string name="day_complete">All five prayed</string>
+    <string name="tap_to_log">Tap a circle to log a prayer</string>
+    <string name="excused_mode">Excused (menstruation)</string>
+    <string name="now">Now</string>
+    <string name="log_prayer">Log %1$s</string>
+    <string name="adhan_on_for">Adhan on for %1$s</string>
+    <string name="adhan_off_for">Adhan off for %1$s</string>
+    <string name="sunrise">Sunrise</string>
+    <string name="did_you_pray">Did you pray %1$s?</string>
+    <string name="yes_on_time">Yes, on time</string>
+    <string name="yes_late">Yes, but late</string>
+    <string name="no_missed">No, I missed it</string>
+    <string name="excused">Excused</string>
+    <string name="clear">Clear</string>
+    <string name="what_delayed">What delayed you? Noticing it helps next time.</string>
+    <string name="ob_welcome_body">Prayer times, the full adhan, a phone pause until you pray, and the Quran cover to cover. Everything stays on your phone.</string>
+    <string name="language">Language</string>
+    <string name="lang_system">Phone</string>
+    <string name="ob_start">Get started</string>
+    <string name="ob_continue">Continue</string>
+    <string name="ob_allow">Allow notifications</string>
+    <string name="ob_finish">Finish</string>
+    <string name="not_now">Not now</string>
+    <string name="ob_where">Where do you pray?</string>
+    <string name="ob_where_body">Prayer times are worked out on your phone from your location.</string>
+    <string name="ob_using">Using %1$s</string>
+    <string name="ob_adhan">Hear the adhan on time</string>
+    <string name="ob_adhan_body">Allow notifications so the full adhan plays at each prayer. Press power or a volume key to stop it.</string>
+    <string name="ob_block">Pause your phone at prayer time</string>
+    <string name="ob_block_body">When the adhan comes, your phone shows a prayer screen until you tap I prayed or Remind me later. Calls always get through.</string>
+    <string name="ob_block_on">Prayer block is on</string>
+    <string name="ob_block_step1">Open Accessibility and tap Salah prayer lock</string>
+    <string name="ob_block_step2">If the switch is greyed out: in App info tap ⋮, then Allow restricted settings</string>
+    <string name="ob_block_step3">Back in Accessibility, switch Salah prayer lock on</string>
+    <string name="open">Open</string>
+    <string name="lock_title">Time for %1$s</string>
+    <string name="lock_body">Your phone is paused until you pray</string>
+    <string name="dua">Du\'a</string>
+    <string name="quiz">Quiz</string>
+    <string name="quiz_right">Correct, barakAllahu feek</string>
+    <string name="quiz_wrong">Not quite. The answer is %1$s</string>
+    <string name="i_prayed_wallahi">I prayed, wallahi</string>
+    <string name="remind_in">Remind me in %1$d minutes</string>
+    <string name="ch_adhan">Adhan</string>
+    <string name="ch_reminders">Reminders</string>
+    <string name="n_pre_title">%1$s in %2$d min</string>
+    <string name="n_pre_text">Get ready for %1$s</string>
+    <string name="n_time_title">It\'s time for %1$s</string>
+    <string name="n_time_text">Hayya \'ala as-salah, come to prayer</string>
+    <string name="i_prayed">I prayed</string>
+    <string name="stop_adhan">Stop adhan</string>
+    <string name="n_read_title">Today\'s Quran</string>
+    <string name="surahs">Surahs</string>
+    <string name="juz">Juz</string>
+    <string name="juz_n">Juz %1$d</string>
+    <string name="juz_starts">Starts at %1$s %2$d:%3$d</string>
+    <string name="makki">Makki</string>
+    <string name="madani">Madani</string>
+    <string name="khatm_title">Read the Quran cover to cover</string>
+    <string name="khatm_intro">A little every day. Pick a pace and Salah keeps your place and reminds you each evening.</string>
+    <string name="khatm_start">Start reading</string>
+    <string name="khatm_done_title">Khatm complete</string>
+    <string name="khatm_again">Start again</string>
+    <string name="khatm_juz">Juz %1$d of 30</string>
+    <string name="khatm_today">Today\'s portion</string>
+    <string name="of_n">%1$d / %2$d ayahs</string>
+    <string name="khatm_last14">Last 14 days</string>
+    <string name="khatm_continue">Continue · %1$s %2$d</string>
+    <string name="khatm_reading">Khatm · %1$s</string>
+    <string name="khatm_finish">Finish the khatm</string>
+    <string name="next_surah">Next: %1$s</string>
+    <string name="back">Back</string>
+    <string name="stop_recitation">Stop recitation</string>
+    <string name="stop">Stop</string>
+    <string name="play_ayah">Play ayah %1$d</string>
+    <string name="audio_error">Couldn\'t play audio. Check your connection.</string>
+    <string name="khatm_pace">Khatm pace</string>
+    <string name="no_compass">No compass on this device. Face %1$d° clockwise from north</string>
+    <string name="facing_qibla">You\'re facing the Qibla</string>
+    <string name="turn_right">Turn right %1$d°</string>
+    <string name="turn_left">Turn left %1$d°</string>
+    <string name="compass_desc">Compass. Qibla is %1$d degrees from north</string>
+    <string name="qibla_info">Qibla %1$d° from true north · %2$s km to the Kaaba</string>
+    <string name="calibrate">Compass accuracy is low. Move your phone in a figure-8 to calibrate</string>
+    <string name="hold_flat">Hold your phone flat, away from metal and magnets</string>
+    <string name="current_streak">Current streak</string>
+    <string name="best_streak">Best streak</string>
+    <string name="on_time_4w">On time, 4 weeks</string>
+    <string name="last_4_weeks">Last 4 weeks</string>
+    <string name="on_time_by_prayer">On time by prayer</string>
+    <string name="calendar">Calendar</string>
+    <string name="prev_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="what_makes_late">What makes you late</string>
+    <string name="progress_empty">Log prayers on the Today tab to see your progress here.</string>
+    <string name="s_location">Location</string>
+    <string name="location">Location</string>
+    <string name="time_zone">Time zone</string>
+    <string name="same_as_phone_zone">Same as phone (%1$s)</string>
+    <string name="zone_warning">This time zone doesn\'t look right for your location, so prayer times may be shifted. Pick the city\'s time zone.</string>
+    <string name="s_times">Prayer times</string>
+    <string name="method">Calculation method</string>
+    <string name="asr_time">Asr time</string>
+    <string name="s_adhan">Adhan and alerts</string>
+    <string name="notif_off">Notifications are off</string>
+    <string name="notif_off_sub">Tap to allow them so the adhan can play</string>
+    <string name="exact_title">Allow exact alarms</string>
+    <string name="exact_sub">Without this the adhan can be a few minutes late</string>
+    <string name="adhan_sound">Adhan sound</string>
+    <string name="pre_reminder">Reminder before prayer</string>
+    <string name="off">Off</string>
+    <string name="minutes_before">%1$s before</string>
+    <string name="s_block">Prayer block</string>
+    <string name="block_toggle">Block my phone at prayer time</string>
+    <string name="block_toggle_sub">Until you tap I prayed or Remind me later. Calls still work.</string>
+    <string name="block_starts">Block starts</string>
+    <string name="with_adhan">With the adhan</string>
+    <string name="after_adhan">%1$s after the adhan</string>
+    <string name="remind_later">Remind me later</string>
+    <string name="comes_back_after">Comes back after %1$s</string>
+    <string name="s_quran">Quran</string>
+    <string name="read_reminder">Daily reading reminder</string>
+    <string name="reciter">Reciter</string>
+    <string name="s_app">App</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">Same as phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="excused_show">Show excused mode on Today</string>
+    <string name="excused_show_sub">For menstruation: logs prayers as excused and keeps your streak</string>
+    <string name="s_data">Your data</string>
+    <string name="export">Export prayer history (CSV)</string>
+    <string name="export_sub">Everything stays on this phone unless you share it</string>
+    <string name="privacy">No account, no ads, no tracking. Prayer times are calculated on your phone; only Quran audio streams from everyayah.com.</string>
+    <string name="credits">Credits and licenses</string>
+    <string name="credits_sub">Free software under the GNU GPL v3</string>
+    <string name="credits_body">Salah is free software under the GNU General Public License v3. Source code, issues and updates are on GitHub.\n\nQuran text: Tanzil Project (tanzil.net), CC BY 3.0, shown unchanged.\nEnglish translation: M. M. Pickthall (1930), via Tanzil.\nQuran font: Amiri Quran by Khaled Hosny, SIL Open Font License 1.1.\nAdhan recordings from Wikimedia Commons, CC BY-SA 4.0: Aaqib Azeez (uploaded by Atcovi), Ramadan (daSupremo), Hassan II Mosque, Casablanca (Fraguando).\nQuran recitations stream from everyayah.com.</string>
+    <string name="close">Close</string>
+    <string name="save">Save</string>
+    <string name="turn_off">Turn off</string>
+    <string name="search_zone">Search, e.g. London or Karachi</string>
+    <string name="same_as_phone">Same as phone</string>
+    <string name="preview">Preview</string>
+    <string name="use_my_location">Use my current location</string>
+    <string name="search_city">Search city or enter lat, lng</string>
+    <string name="search">Search</string>
+    <string name="err_no_location">Couldn\'t get a location. Turn on location services or search for your city.</string>
+    <string name="err_location_perm">Location permission denied. Search for your city instead.</string>
+    <string name="err_no_places">No places found</string>
+    <string name="err_no_geocoder">City search isn\'t available on this device. Enter coordinates like 21.42, 39.83.</string>
+    <string name="in_s">in %s</string>
+    <string name="widget_setup">Open Salah to set your location</string>
+    <string name="widget_week">Last 7 days</string>
+    <plurals name="days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="ayahs">
+        <item quantity="one">%d ayah</item>
+        <item quantity="other">%d ayahs</item>
+    </plurals>
+    <plurals name="ayahs_a_day">
+        <item quantity="one">About %d ayah a day</item>
+        <item quantity="other">About %d ayahs a day</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="one">%d-day streak</item>
+        <item quantity="other">%d-day streak</item>
+    </plurals>
+    <plurals name="khatm_done_body">
+        <item quantity="one">Alhamdulillah, you\'ve read the whole Quran. That\'s %d khatm.</item>
+        <item quantity="other">Alhamdulillah, you\'ve read the whole Quran. That\'s %d khatms.</item>
+    </plurals>
+    <plurals name="khatm_count">
+        <item quantity="one">%d khatm finished before</item>
+        <item quantity="other">%d khatms finished before</item>
+    </plurals>
+    <plurals name="n_read_text">
+        <item quantity="one">%d ayah left in today\'s portion</item>
+        <item quantity="other">%d ayahs left in today\'s portion</item>
+    </plurals>
+    <string-array name="prayers">
+        <item>Fajr</item>
+        <item>Dhuhr</item>
+        <item>Asr</item>
+        <item>Maghrib</item>
+        <item>Isha</item>
+    </string-array>
+    <string-array name="status">
+        <item>Not logged</item>
+        <item>On time</item>
+        <item>Late</item>
+        <item>Missed</item>
+        <item>Excused</item>
+    </string-array>
+    <string-array name="late_reasons">
+        <item>Slept</item>
+        <item>Work / study</item>
+        <item>Forgot</item>
+        <item>Laziness</item>
+        <item>Eating</item>
+        <item>Other</item>
+    </string-array>
+    <string-array name="methods">
+        <item>Muslim World League</item>
+        <item>North America (ISNA)</item>
+        <item>Egyptian General Authority</item>
+        <item>Karachi (Univ. of Islamic Sciences)</item>
+        <item>Umm al-Qura, Makkah</item>
+        <item>Dubai</item>
+        <item>Qatar</item>
+        <item>Kuwait</item>
+        <item>Moonsighting Committee</item>
+        <item>Singapore / Malaysia / Indonesia</item>
+        <item>Turkey (Diyanet)</item>
+        <item>Tehran</item>
+    </string-array>
+    <string-array name="asr">
+        <item>Standard (Shafi\'i, Maliki, Hanbali)</item>
+        <item>Hanafi (later)</item>
+    </string-array>
+    <string-array name="sound_names">
+        <item>Aaqib Azeez</item>
+        <item>Ramadan (live)</item>
+        <item>Casablanca, Hassan II Mosque (live)</item>
+        <item>Notification beep</item>
+        <item>Silent</item>
+    </string-array>
+    <string-array name="reciter_names">
+        <item>Mishary Alafasy</item>
+        <item>Abdul Basit (Murattal)</item>
+        <item>Mahmoud Al-Husary</item>
+        <item>Al-Minshawi (Murattal)</item>
+        <item>Saud Al-Shuraim</item>
+        <item>Abdurrahman As-Sudais</item>
+    </string-array>
+</resources>

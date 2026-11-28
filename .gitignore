@@ -1,0 +1,17 @@
+# Build output
+.gradle/
+.kotlin/
+build/
+*.apk
+*.aab
+
+# Machine-specific
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Signing secrets: never commit these
+keystore.properties
+*.jks
+*.keystore

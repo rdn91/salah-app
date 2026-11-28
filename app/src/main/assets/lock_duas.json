@@ -1,0 +1,290 @@
+{
+ "duas": [
+  {
+   "id": 1,
+   "arabic": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+   "transliteration": "",
+   "translation": {
+    "en": "Show us the straight path,",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 1:6",
+    "ar": "الفاتحة 6"
+   }
+  },
+  {
+   "id": 2,
+   "arabic": "وَإِذْ يَرْفَعُ إِبْرَٰهِـۧمُ ٱلْقَوَاعِدَ مِنَ ٱلْبَيْتِ وَإِسْمَـٰعِيلُ رَبَّنَا تَقَبَّلْ مِنَّآ ۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلْعَلِيمُ",
+   "transliteration": "",
+   "translation": {
+    "en": "And when Abraham and Ishmael were raising the foundations of the House, (Abraham prayed): Our Lord! Accept from us (this duty). Lo! Thou, only Thou, art the Hearer, the Knower.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 2:127",
+    "ar": "البقرة 127"
+   }
+  },
+  {
+   "id": 3,
+   "arabic": "رَبَّنَا وَٱجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِن ذُرِّيَّتِنَآ أُمَّةً مُّسْلِمَةً لَّكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَآ ۖ إِنَّكَ أَنتَ ٱلتَّوَّابُ ٱلرَّحِيمُ",
+   "transliteration": "",
+   "translation": {
+    "en": "Our Lord! And make us submissive unto Thee and of our seed a nation submissive unto Thee, and show us our ways of worship, and relent toward us. Lo! Thou, only Thou, art the Relenting, the Merciful.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 2:128",
+    "ar": "البقرة 128"
+   }
+  },
+  {
+   "id": 4,
+   "arabic": "وَمِنْهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةً وَفِى ٱلْـَٔاخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ",
+   "transliteration": "",
+   "translation": {
+    "en": "And of them (also) is he who saith: \"Our Lord! Give unto us in the world that which is good and in the Hereafter that which is good, and guard us from the doom of Fire.\"",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 2:201",
+    "ar": "البقرة 201"
+   }
+  },
+  {
+   "id": 5,
+   "arabic": "وَلَمَّا بَرَزُوا۟ لِجَالُوتَ وَجُنُودِهِۦ قَالُوا۟ رَبَّنَآ أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ",
+   "transliteration": "",
+   "translation": {
+    "en": "And when they went into the field against Goliath and his hosts they said: Our Lord! Bestow on us endurance, make our foothold sure, and give us help against the disbelieving folk.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 2:250",
+    "ar": "البقرة 250"
+   }
+  },
+  {
+   "id": 6,
+   "arabic": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ",
+   "transliteration": "",
+   "translation": {
+    "en": "Our Lord! Cause not our hearts to stray after Thou hast guided us, and bestow upon us mercy from Thy Presence. Lo! Thou, only Thou, art the Bestower.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 3:8",
+    "ar": "آل عمران 8"
+   }
+  },
+  {
+   "id": 7,
+   "arabic": "وَمَا كَانَ قَوْلَهُمْ إِلَّآ أَن قَالُوا۟ رَبَّنَا ٱغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِىٓ أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ",
+   "transliteration": "",
+   "translation": {
+    "en": "Their cry was only that they said: Our Lord! forgive us for our sins and wasted efforts, make our foothold sure, and give us victory over the disbelieving folk.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 3:147",
+    "ar": "آل عمران 147"
+   }
+  },
+  {
+   "id": 8,
+   "arabic": "رَّبَّنَآ إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِى لِلْإِيمَـٰنِ أَنْ ءَامِنُوا۟ بِرَبِّكُمْ فَـَٔامَنَّا ۚ رَبَّنَا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّـَٔاتِنَا وَتَوَفَّنَا مَعَ ٱلْأَبْرَارِ",
+   "transliteration": "",
+   "translation": {
+    "en": "Our Lord! Lo! we have heard a crier calling unto Faith: \"Believe ye in your Lord!\" So we believed. Our Lord! Therefor forgive us our sins, and remit from us our evil deeds, and make us die the death of the righteous.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 3:193",
+    "ar": "آل عمران 193"
+   }
+  },
+  {
+   "id": 9,
+   "arabic": "رَبَّنَا وَءَاتِنَا مَا وَعَدتَّنَا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ ٱلْقِيَـٰمَةِ ۗ إِنَّكَ لَا تُخْلِفُ ٱلْمِيعَادَ",
+   "transliteration": "",
+   "translation": {
+    "en": "Our Lord! And give us that which Thou hast promised to us by Thy messengers. Confound us not upon the Day of Resurrection. Lo! Thou breakest not the tryst.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 3:194",
+    "ar": "آل عمران 194"
+   }
+  },
+  {
+   "id": 10,
+   "arabic": "قَالَا رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَـٰسِرِينَ",
+   "transliteration": "",
+   "translation": {
+    "en": "They said: Our Lord! We have wronged ourselves. If thou forgive us not and have not mercy on us, surely we are of the lost!",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 7:23",
+    "ar": "الأعراف 23"
+   }
+  },
+  {
+   "id": 11,
+   "arabic": "رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ",
+   "transliteration": "",
+   "translation": {
+    "en": "My Lord! Make me to establish proper worship, and some of my posterity (also); our Lord! and accept my prayer.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 14:40",
+    "ar": "ابراهيم 40"
+   }
+  },
+  {
+   "id": 12,
+   "arabic": "رَبَّنَا ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ ٱلْحِسَابُ",
+   "transliteration": "",
+   "translation": {
+    "en": "Our Lord! Forgive me and my parents and believers on the day when the account is cast.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 14:41",
+    "ar": "ابراهيم 41"
+   }
+  },
+  {
+   "id": 13,
+   "arabic": "وَقُل رَّبِّ أَدْخِلْنِى مُدْخَلَ صِدْقٍ وَأَخْرِجْنِى مُخْرَجَ صِدْقٍ وَٱجْعَل لِّى مِن لَّدُنكَ سُلْطَـٰنًا نَّصِيرًا",
+   "transliteration": "",
+   "translation": {
+    "en": "And say: My Lord! Cause me to come in with a firm incoming and to go out with a firm outgoing. And give me from Thy presence a sustaining Power.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 17:80",
+    "ar": "الإسراء 80"
+   }
+  },
+  {
+   "id": 14,
+   "arabic": "قَالَ رَبِّ ٱشْرَحْ لِى صَدْرِى",
+   "transliteration": "",
+   "translation": {
+    "en": "(Moses) said: My Lord! relieve my mind",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 20:25",
+    "ar": "طه 25"
+   }
+  },
+  {
+   "id": 15,
+   "arabic": "وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَـٰضِبًا فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ فَنَادَىٰ فِى ٱلظُّلُمَـٰتِ أَن لَّآ إِلَـٰهَ إِلَّآ أَنتَ سُبْحَـٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ",
+   "transliteration": "",
+   "translation": {
+    "en": "And (mention) Dhu'n-Nun, when he went off in anger and deemed that We had no power over him, but he cried out in the darkness, saying: There is no Allah save Thee. Be Thou Glorified! Lo! I have been a wrong-doer.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 21:87",
+    "ar": "الأنبياء 87"
+   }
+  },
+  {
+   "id": 16,
+   "arabic": "وَقُل رَّبِّ أَنزِلْنِى مُنزَلًا مُّبَارَكًا وَأَنتَ خَيْرُ ٱلْمُنزِلِينَ",
+   "transliteration": "",
+   "translation": {
+    "en": "And say: My Lord! Cause me to land at a blessed landing-place, for Thou art Best of all who bring to land.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 23:29",
+    "ar": "المؤمنون 29"
+   }
+  },
+  {
+   "id": 17,
+   "arabic": "وَقُل رَّبِّ ٱغْفِرْ وَٱرْحَمْ وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ",
+   "transliteration": "",
+   "translation": {
+    "en": "And (O Muhammad) say: My Lord! Forgive and have mercy, for Thou art Best of all who show mercy.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 23:118",
+    "ar": "المؤمنون 118"
+   }
+  },
+  {
+   "id": 18,
+   "arabic": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعْيُنٍ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+   "transliteration": "",
+   "translation": {
+    "en": "And who say: Our Lord! Vouchsafe us comfort of our wives and of our offspring, and make us patterns for (all) those who ward off (evil).",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 25:74",
+    "ar": "الفرقان 74"
+   }
+  },
+  {
+   "id": 19,
+   "arabic": "رَبِّ هَبْ لِى حُكْمًا وَأَلْحِقْنِى بِٱلصَّـٰلِحِينَ",
+   "transliteration": "",
+   "translation": {
+    "en": "My Lord! Vouchsafe me wisdom and unite me to the righteous.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 26:83",
+    "ar": "الشعراء 83"
+   }
+  },
+  {
+   "id": 20,
+   "arabic": "فَسَقَىٰ لَهُمَا ثُمَّ تَوَلَّىٰٓ إِلَى ٱلظِّلِّ فَقَالَ رَبِّ إِنِّى لِمَآ أَنزَلْتَ إِلَىَّ مِنْ خَيْرٍ فَقِيرٌ",
+   "transliteration": "",
+   "translation": {
+    "en": "So he watered (their flock) for them. Then he turned aside into the shade, and said: My Lord! I am needy of whatever good Thou sendest down for me.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 28:24",
+    "ar": "القصص 24"
+   }
+  },
+  {
+   "id": 21,
+   "arabic": "رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلَّذِينَ كَفَرُوا۟ وَٱغْفِرْ لَنَا رَبَّنَآ ۖ إِنَّكَ أَنتَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+   "transliteration": "",
+   "translation": {
+    "en": "Our Lord! Make us not a prey for those who disbelieve, and forgive us, our Lord! Lo! Thou, only Thou, are the Mighty, the Wise.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 60:5",
+    "ar": "الممتحنة 5"
+   }
+  },
+  {
+   "id": 22,
+   "arabic": "رَّبِّ ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِمَن دَخَلَ بَيْتِىَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ وَلَا تَزِدِ ٱلظَّـٰلِمِينَ إِلَّا تَبَارًۢا",
+   "transliteration": "",
+   "translation": {
+    "en": "My Lord! Forgive me and my parents and him who entereth my house believing, and believing men and believing women, and increase not the wrong-doers in aught save ruin.",
+    "ar": ""
+   },
+   "source": {
+    "en": "Quran 71:28",
+    "ar": "نوح 28"
+   }
+  }
+ ]
+}

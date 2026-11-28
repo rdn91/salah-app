@@ -1,0 +1,78 @@
+# Salah
+
+A free, open-source prayer app for Android that holds you to your five daily prayers. At prayer time the full adhan plays, and your phone pauses on a prayer screen until you tap **I prayed** or **Remind me later**. It also walks you through the whole Quran, a little every day.
+
+No account, no ads, no tracking. Everything is calculated and stored on your phone.
+
+<p>
+  <img src="docs/screenshots/today.png" width="200" alt="Today: next prayer and the day's five prayers">
+  <img src="docs/screenshots/quran.png" width="200" alt="Quran: khatm progress and surah list">
+  <img src="docs/screenshots/reader.png" width="200" alt="Quran reader with translation">
+  <img src="docs/screenshots/progress.png" width="200" alt="Progress: four-week prayer grid and on-time rates">
+</p>
+
+## What it does
+
+- **Prayer times** calculated on the phone, with 12 calculation methods, Standard or Hanafi Asr, and any time zone. Verified against aladhan.com to within 2 minutes.
+- **The full adhan, on time.** It plays through to the end on the alarm channel at full volume. Press power or a volume key to stop it.
+- **Phone block at prayer time.** A prayer screen comes up over every app until you log the prayer or snooze it. Calls always get through.
+- **Prayer log.** Mark each prayer on time, late (with a reason), missed or excused. Includes streaks, a four-week grid, on-time rate per prayer and a calendar.
+- **Read the Quran cover to cover.** Pick a pace (30, 60 or 90 days) and Salah keeps your place, logs the ayahs you read each day, reminds you in the evening and lets you start again when you finish.
+- **Quran reader** with the Uthmani text, Pickthall's English translation and recitation audio.
+- **Qibla compass**, a home-screen widget, dark mode, and **English and Arabic**, following your phone or chosen in Settings.
+
+<p>
+  <img src="docs/screenshots/today-arabic.png" width="200" alt="Today screen in Arabic">
+  <img src="docs/screenshots/settings.png" width="200" alt="Settings">
+</p>
+
+## Install
+
+Download the latest APK from the [Releases page](../../releases) and open it on your phone. Android asks you to allow installs from that source the first time.
+
+Requires Android 8.0 or newer.
+
+## Permissions and why
+
+| Permission | Why |
+|---|---|
+| Location | To calculate prayer times for where you are. You can type a city instead. |
+| Notifications | For the adhan, the reminder before prayer and the daily Quran reminder. |
+| Alarms (exact) | So the adhan starts on the minute, not a few minutes late. |
+| Accessibility service | Only for the phone block: it sees which app comes to the front, so the prayer screen can come back over it. It reads no screen content. You can leave it off and use everything else. |
+| Internet | Only to stream Quran recitation audio. |
+
+On Android 13 and newer, apps installed from outside the Play Store must have **Allow restricted settings** turned on (App info → ⋮) before their accessibility service can be switched on. The app's onboarding walks you through it.
+
+## Build from source
+
+You need JDK 17 and the Android SDK.
+
+```bash
+./gradlew :app:testDebugUnitTest :app:assembleDebug
+```
+
+The APK is in `app/build/outputs/apk/debug/`.
+
+To sign release builds with your own key, create `keystore.properties` in the project root (it is git-ignored):
+
+```properties
+storeFile=release.jks
+storePassword=...
+keyAlias=salah
+keyPassword=...
+```
+
+The bundled Quran data is rebuilt from its original sources with:
+
+```bash
+python3 tools/build_data.py
+```
+
+## Contributing
+
+Issues and pull requests are welcome, for example bug reports, prayer-time checks for your city, new translations (`app/src/main/res/values-*/strings.xml`) or openly licensed adhan recordings.
+
+## License
+
+Salah is free software under the [GNU General Public License v3](LICENSE). The Quran text, translation, font and adhan recordings come from other sources under their own licenses, listed in [CREDITS.md](CREDITS.md).

@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keep the keys and array sizes the same in values/ and values-ar/; ResourceArraysTest checks it. -->
+<resources>
+    <string name="app_name">صلاة</string>
+    <string name="lock_service_label">قفل الصلاة</string>
+    <string name="lock_service_desc">يوقف هاتفك وقت الصلاة حتى تضغط «صلّيت» أو «ذكّرني لاحقًا». المكالمات تبقى متاحة. يقرأ فقط اسم التطبيق الظاهر، ولا يقرأ أو يحفظ أي محتوى من الشاشة.</string>
+    <string name="widget_desc">الصلاة القادمة وصلوات اليوم والسلسلة</string>
+    <string name="tab_today">اليوم</string>
+    <string name="tab_quran">القرآن</string>
+    <string name="tab_qibla">القبلة</string>
+    <string name="tab_progress">التقدّم</string>
+    <string name="tab_settings">الإعدادات</string>
+    <string name="next_prayer">الصلاة القادمة</string>
+    <string name="at_time">عند %1$s</string>
+    <string name="at_time_tomorrow">عند %1$s غدًا</string>
+    <string name="dur_hm">%1$d س %2$d د</string>
+    <string name="dur_ms">%1$d د %2$d ث</string>
+    <string name="dur_s">%1$d ث</string>
+    <string name="polar">لا يمكن حساب مواقيت الصلاة هنا اليوم (نهار أو ليل قطبي)</string>
+    <string name="day_line_desc">صلوات اليوم من الفجر إلى العشاء مع تحديد الوقت الحالي</string>
+    <string name="block_setup_title">قفل الصلاة يحتاج خطوة أخيرة</string>
+    <string name="block_setup_body">فعّل «قفل الصلاة» في إمكانية الوصول ليتوقف هاتفك عند كل صلاة</string>
+    <string name="today">اليوم</string>
+    <string name="prev_day">اليوم السابق</string>
+    <string name="next_day">اليوم التالي</string>
+    <string name="prayed_of_five">صلّيت %1$d من 5</string>
+    <string name="day_complete">صلّيت الخمس كلها</string>
+    <string name="tap_to_log">اضغط على الدائرة لتسجيل الصلاة</string>
+    <string name="excused_mode">معذورة (الحيض)</string>
+    <string name="now">الآن</string>
+    <string name="log_prayer">سجّل %1$s</string>
+    <string name="adhan_on_for">الأذان مفعّل لصلاة %1$s</string>
+    <string name="adhan_off_for">الأذان متوقف لصلاة %1$s</string>
+    <string name="sunrise">الشروق</string>
+    <string name="did_you_pray">هل صلّيت %1$s؟</string>
+    <string name="yes_on_time">نعم، في وقتها</string>
+    <string name="yes_late">نعم، لكن متأخرًا</string>
+    <string name="no_missed">لا، فاتتني</string>
+    <string name="excused">معذور</string>
+    <string name="clear">مسح</string>
+    <string name="what_delayed">ما الذي أخّرك؟ معرفة السبب تساعدك في المرة القادمة.</string>
+    <string name="ob_welcome_body">مواقيت الصلاة، والأذان كاملًا، وإيقاف الهاتف حتى تصلّي، وختمة القرآن من أوله إلى آخره. كل شيء يبقى على هاتفك.</string>
+    <string name="language">اللغة</string>
+    <string name="lang_system">لغة الهاتف</string>
+    <string name="ob_start">ابدأ</string>
+    <string name="ob_continue">متابعة</string>
+    <string name="ob_allow">السماح بالإشعارات</string>
+    <string name="ob_finish">إنهاء</string>
+    <string name="not_now">ليس الآن</string>
+    <string name="ob_where">أين تصلّي؟</string>
+    <string name="ob_where_body">تُحسب مواقيت الصلاة على هاتفك بحسب موقعك.</string>
+    <string name="ob_using">الموقع: %1$s</string>
+    <string name="ob_adhan">اسمع الأذان في وقته</string>
+    <string name="ob_adhan_body">اسمح بالإشعارات ليُرفع الأذان كاملًا عند كل صلاة. اضغط زر التشغيل أو أحد أزرار الصوت لإيقافه.</string>
+    <string name="ob_block">أوقف هاتفك وقت الصلاة</string>
+    <string name="ob_block_body">عند الأذان تظهر شاشة الصلاة حتى تضغط «صلّيت» أو «ذكّرني لاحقًا». المكالمات تصلك دائمًا.</string>
+    <string name="ob_block_on">قفل الصلاة مفعّل</string>
+    <string name="ob_block_step1">افتح إمكانية الوصول واضغط على «قفل الصلاة»</string>
+    <string name="ob_block_step2">إن كان المفتاح معطّلًا: في معلومات التطبيق اضغط ⋮ ثم «السماح بالإعدادات المقيّدة»</string>
+    <string name="ob_block_step3">عد إلى إمكانية الوصول وفعّل «قفل الصلاة»</string>
+    <string name="open">فتح</string>
+    <string name="lock_title">حان وقت %1$s</string>
+    <string name="lock_body">هاتفك متوقف حتى تصلّي</string>
+    <string name="dua">دعاء</string>
+    <string name="quiz">سؤال</string>
+    <string name="quiz_right">إجابة صحيحة، بارك الله فيك</string>
+    <string name="quiz_wrong">ليس تمامًا. الإجابة: %1$s</string>
+    <string name="i_prayed_wallahi">صلّيت والله</string>
+    <string name="remind_in">ذكّرني بعد %1$d دقيقة</string>
+    <string name="ch_adhan">الأذان</string>
+    <string name="ch_reminders">التذكيرات</string>
+    <string name="n_pre_title">%1$s بعد %2$d دقيقة</string>
+    <string name="n_pre_text">استعد لصلاة %1$s</string>
+    <string name="n_time_title">حان وقت صلاة %1$s</string>
+    <string name="n_time_text">حيّ على الصلاة</string>
+    <string name="i_prayed">صلّيت</string>
+    <string name="stop_adhan">إيقاف الأذان</string>
+    <string name="n_read_title">ورد اليوم من القرآن</string>
+    <string name="surahs">السور</string>
+    <string name="juz">الأجزاء</string>
+    <string name="juz_n">الجزء %1$d</string>
+    <string name="juz_starts">يبدأ من %1$s %2$d:%3$d</string>
+    <string name="makki">مكية</string>
+    <string name="madani">مدنية</string>
+    <string name="khatm_title">اقرأ القرآن من أوله إلى آخره</string>
+    <string name="khatm_intro">قليلًا كل يوم. اختر وتيرتك وسيحفظ التطبيق موضعك ويذكّرك كل مساء.</string>
+    <string name="khatm_start">ابدأ القراءة</string>
+    <string name="khatm_done_title">تمّت الختمة</string>
+    <string name="khatm_again">ابدأ ختمة جديدة</string>
+    <string name="khatm_juz">الجزء %1$d من 30</string>
+    <string name="khatm_today">ورد اليوم</string>
+    <string name="of_n">%1$d / %2$d آية</string>
+    <string name="khatm_last14">آخر 14 يومًا</string>
+    <string name="khatm_continue">تابع · %1$s %2$d</string>
+    <string name="khatm_reading">الختمة · %1$s</string>
+    <string name="khatm_finish">أتمّ الختمة</string>
+    <string name="next_surah">التالي: %1$s</string>
+    <string name="back">رجوع</string>
+    <string name="stop_recitation">إيقاف التلاوة</string>
+    <string name="stop">إيقاف</string>
+    <string name="play_ayah">تشغيل الآية %1$d</string>
+    <string name="audio_error">تعذّر تشغيل الصوت. تحقّق من الاتصال.</string>
+    <string name="khatm_pace">مدة الختمة</string>
+    <string name="no_compass">لا توجد بوصلة في هذا الجهاز. اتجه %1$d° مع عقارب الساعة من الشمال</string>
+    <string name="facing_qibla">أنت متجه إلى القبلة</string>
+    <string name="turn_right">استدر يمينًا %1$d°</string>
+    <string name="turn_left">استدر يسارًا %1$d°</string>
+    <string name="compass_desc">البوصلة. القبلة على %1$d درجة من الشمال</string>
+    <string name="qibla_info">القبلة %1$d° من الشمال الحقيقي · %2$s كم إلى الكعبة</string>
+    <string name="calibrate">دقة البوصلة منخفضة. حرّك هاتفك على شكل 8 لمعايرتها</string>
+    <string name="hold_flat">أمسك هاتفك مستويًا بعيدًا عن المعادن والمغناطيس</string>
+    <string name="current_streak">السلسلة الحالية</string>
+    <string name="best_streak">أفضل سلسلة</string>
+    <string name="on_time_4w">في الوقت، 4 أسابيع</string>
+    <string name="last_4_weeks">آخر 4 أسابيع</string>
+    <string name="on_time_by_prayer">في الوقت لكل صلاة</string>
+    <string name="calendar">التقويم</string>
+    <string name="prev_month">الشهر السابق</string>
+    <string name="next_month">الشهر التالي</string>
+    <string name="what_makes_late">ما الذي يؤخّرك</string>
+    <string name="progress_empty">سجّل صلواتك في تبويب اليوم لترى تقدّمك هنا.</string>
+    <string name="s_location">الموقع</string>
+    <string name="location">الموقع</string>
+    <string name="time_zone">المنطقة الزمنية</string>
+    <string name="same_as_phone_zone">مثل الهاتف (%1$s)</string>
+    <string name="zone_warning">يبدو أن هذه المنطقة الزمنية لا تناسب موقعك، فقد تكون المواقيت منزاحة. اختر المنطقة الزمنية للمدينة.</string>
+    <string name="s_times">مواقيت الصلاة</string>
+    <string name="method">طريقة الحساب</string>
+    <string name="asr_time">وقت العصر</string>
+    <string name="s_adhan">الأذان والتنبيهات</string>
+    <string name="notif_off">الإشعارات متوقفة</string>
+    <string name="notif_off_sub">اضغط للسماح بها ليُرفع الأذان</string>
+    <string name="exact_title">السماح بالمنبّهات الدقيقة</string>
+    <string name="exact_sub">بدونها قد يتأخر الأذان بضع دقائق</string>
+    <string name="adhan_sound">صوت الأذان</string>
+    <string name="pre_reminder">تذكير قبل الصلاة</string>
+    <string name="off">متوقف</string>
+    <string name="minutes_before">قبل %1$s</string>
+    <string name="s_block">قفل الصلاة</string>
+    <string name="block_toggle">أوقف هاتفي وقت الصلاة</string>
+    <string name="block_toggle_sub">حتى تضغط «صلّيت» أو «ذكّرني لاحقًا». المكالمات تعمل دائمًا.</string>
+    <string name="block_starts">بدء القفل</string>
+    <string name="with_adhan">مع الأذان</string>
+    <string name="after_adhan">بعد الأذان بـ %1$s</string>
+    <string name="remind_later">ذكّرني لاحقًا</string>
+    <string name="comes_back_after">يعود بعد %1$s</string>
+    <string name="s_quran">القرآن</string>
+    <string name="read_reminder">تذكير الورد اليومي</string>
+    <string name="reciter">القارئ</string>
+    <string name="s_app">التطبيق</string>
+    <string name="theme">المظهر</string>
+    <string name="theme_system">مثل الهاتف</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="excused_show">إظهار وضع العذر في اليوم</string>
+    <string name="excused_show_sub">للحيض: تُسجّل الصلوات كمعذورة وتبقى السلسلة</string>
+    <string name="s_data">بياناتك</string>
+    <string name="export">تصدير سجل الصلاة (CSV)</string>
+    <string name="export_sub">كل شيء يبقى على هذا الهاتف إلا إذا شاركته</string>
+    <string name="privacy">بلا حساب ولا إعلانات ولا تتبّع. تُحسب المواقيت على هاتفك، والتلاوة الصوتية فقط تُبث من everyayah.com.</string>
+    <string name="credits">المصادر والتراخيص</string>
+    <string name="credits_sub">برنامج حر بترخيص GNU GPL v3</string>
+    <string name="credits_body">صلاة برنامج حر بترخيص GNU General Public License v3. الشيفرة المصدرية والتحديثات على GitHub.\n\nنص القرآن: مشروع تنزيل (tanzil.net)، بترخيص CC BY 3.0، معروض دون تغيير.\nالترجمة الإنجليزية: م. م. بكثال (1930)، عبر تنزيل.\nخط القرآن: Amiri Quran لخالد حسني، بترخيص SIL Open Font License 1.1.\nتسجيلات الأذان من ويكيميديا كومنز بترخيص CC BY-SA 4.0: عاقب عزيز (رفعه Atcovi)، رمضان (daSupremo)، مسجد الحسن الثاني بالدار البيضاء (Fraguando).\nالتلاوات الصوتية تُبث من everyayah.com.</string>
+    <string name="close">إغلاق</string>
+    <string name="save">حفظ</string>
+    <string name="turn_off">إيقاف</string>
+    <string name="search_zone">ابحث، مثل Riyadh أو Cairo</string>
+    <string name="same_as_phone">مثل الهاتف</string>
+    <string name="preview">استماع</string>
+    <string name="use_my_location">استخدم موقعي الحالي</string>
+    <string name="search_city">ابحث عن مدينة أو أدخل الإحداثيات</string>
+    <string name="search">بحث</string>
+    <string name="err_no_location">تعذّر تحديد الموقع. فعّل خدمات الموقع أو ابحث عن مدينتك.</string>
+    <string name="err_location_perm">تم رفض إذن الموقع. ابحث عن مدينتك بدلًا من ذلك.</string>
+    <string name="err_no_places">لم يتم العثور على أماكن</string>
+    <string name="err_no_geocoder">البحث عن المدن غير متاح على هذا الجهاز. أدخل إحداثيات مثل 21.42, 39.83.</string>
+    <string name="in_s">بعد %s</string>
+    <string name="widget_setup">افتح التطبيق لتحديد موقعك</string>
+    <string name="widget_week">آخر 7 أيام</string>
+    <plurals name="days">
+        <item quantity="zero">%d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يومًا</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="zero">%d دقيقة</item>
+        <item quantity="one">دقيقة واحدة</item>
+        <item quantity="two">دقيقتان</item>
+        <item quantity="few">%d دقائق</item>
+        <item quantity="many">%d دقيقة</item>
+        <item quantity="other">%d دقيقة</item>
+    </plurals>
+    <plurals name="ayahs">
+        <item quantity="zero">%d آية</item>
+        <item quantity="one">آية واحدة</item>
+        <item quantity="two">آيتان</item>
+        <item quantity="few">%d آيات</item>
+        <item quantity="many">%d آية</item>
+        <item quantity="other">%d آية</item>
+    </plurals>
+    <plurals name="ayahs_a_day">
+        <item quantity="zero">حوالي %d آية يوميًا</item>
+        <item quantity="one">آية واحدة يوميًا</item>
+        <item quantity="two">آيتان يوميًا</item>
+        <item quantity="few">حوالي %d آيات يوميًا</item>
+        <item quantity="many">حوالي %d آية يوميًا</item>
+        <item quantity="other">حوالي %d آية يوميًا</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="zero">سلسلة %d يوم</item>
+        <item quantity="one">سلسلة يوم واحد</item>
+        <item quantity="two">سلسلة يومين</item>
+        <item quantity="few">سلسلة %d أيام</item>
+        <item quantity="many">سلسلة %d يومًا</item>
+        <item quantity="other">سلسلة %d يوم</item>
+    </plurals>
+    <plurals name="khatm_done_body">
+        <item quantity="zero">الحمد لله، أتممت قراءة القرآن كاملًا. عدد ختماتك: %d</item>
+        <item quantity="one">الحمد لله، أتممت قراءة القرآن كاملًا. عدد ختماتك: %d</item>
+        <item quantity="two">الحمد لله، أتممت قراءة القرآن كاملًا. عدد ختماتك: %d</item>
+        <item quantity="few">الحمد لله، أتممت قراءة القرآن كاملًا. عدد ختماتك: %d</item>
+        <item quantity="many">الحمد لله، أتممت قراءة القرآن كاملًا. عدد ختماتك: %d</item>
+        <item quantity="other">الحمد لله، أتممت قراءة القرآن كاملًا. عدد ختماتك: %d</item>
+    </plurals>
+    <plurals name="khatm_count">
+        <item quantity="zero">ختمات سابقة: %d</item>
+        <item quantity="one">ختمات سابقة: %d</item>
+        <item quantity="two">ختمات سابقة: %d</item>
+        <item quantity="few">ختمات سابقة: %d</item>
+        <item quantity="many">ختمات سابقة: %d</item>
+        <item quantity="other">ختمات سابقة: %d</item>
+    </plurals>
+    <plurals name="n_read_text">
+        <item quantity="zero">بقي من ورد اليوم: %d آية</item>
+        <item quantity="one">بقي من ورد اليوم: %d آية</item>
+        <item quantity="two">بقي من ورد اليوم: %d آية</item>
+        <item quantity="few">بقي من ورد اليوم: %d آية</item>
+        <item quantity="many">بقي من ورد اليوم: %d آية</item>
+        <item quantity="other">بقي من ورد اليوم: %d آية</item>
+    </plurals>
+    <string-array name="prayers">
+        <item>الفجر</item>
+        <item>الظهر</item>
+        <item>العصر</item>
+        <item>المغرب</item>
+        <item>العشاء</item>
+    </string-array>
+    <string-array name="status">
+        <item>غير مسجّلة</item>
+        <item>في الوقت</item>
+        <item>متأخرة</item>
+        <item>فائتة</item>
+        <item>معذور</item>
+    </string-array>
+    <string-array name="late_reasons">
+        <item>النوم</item>
+        <item>العمل / الدراسة</item>
+        <item>النسيان</item>
+        <item>الكسل</item>
+        <item>الطعام</item>
+        <item>أخرى</item>
+    </string-array>
+    <string-array name="methods">
+        <item>رابطة العالم الإسلامي</item>
+        <item>أمريكا الشمالية (ISNA)</item>
+        <item>الهيئة المصرية العامة للمساحة</item>
+        <item>كراتشي (جامعة العلوم الإسلامية)</item>
+        <item>أم القرى، مكة</item>
+        <item>دبي</item>
+        <item>قطر</item>
+        <item>الكويت</item>
+        <item>لجنة رؤية الهلال</item>
+        <item>سنغافورة / ماليزيا / إندونيسيا</item>
+        <item>تركيا (ديانت)</item>
+        <item>طهران</item>
+    </string-array>
+    <string-array name="asr">
+        <item>الجمهور (الشافعي، المالكي، الحنبلي)</item>
+        <item>الحنفي (متأخر)</item>
+    </string-array>
+    <string-array name="sound_names">
+        <item>عاقب عزيز</item>
+        <item>رمضان (تسجيل حي)</item>
+        <item>الدار البيضاء، مسجد الحسن الثاني (تسجيل حي)</item>
+        <item>نغمة الإشعار</item>
+        <item>صامت</item>
+    </string-array>
+    <string-array name="reciter_names">
+        <item>مشاري العفاسي</item>
+        <item>عبد الباسط (مرتّل)</item>
+        <item>محمود خليل الحصري</item>
+        <item>محمد صديق المنشاوي (مرتّل)</item>
+        <item>سعود الشريم</item>
+        <item>عبد الرحمن السديس</item>
+    </string-array>
+</resources>

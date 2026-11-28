@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher mosque cropped tight for the status bar; Android draws it as a white mask. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="54" android:viewportHeight="54">
+    <group android:translateX="-27" android:translateY="-25">
+        <!-- Minarets with pointed caps and balconies -->
+        <path android:fillColor="#FFFFFFFF" android:pathData="M33,74 V46 H38 V74 Z M33,46 L35.5,37 L38,46 Z M31.5,52 H39.5 V54.5 H31.5 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M70,74 V46 H75 V74 Z M70,46 L72.5,37 L75,46 Z M68.5,52 H76.5 V54.5 H68.5 Z" />
+        <!-- Prayer hall with an arched door cut out -->
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M41,74 V58 H67 V74 Z M50.5,74 V67 A3.5,3.5 0 0,1 57.5,67 V74 Z" />
+        <!-- Dome, finial and crescent -->
+        <path android:fillColor="#FFFFFFFF" android:pathData="M41,58 C41,49.5 49.5,46 54,37 C58.5,46 67,49.5 67,58 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M53.3,37.5 V31.5 H54.7 V37.5 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M56,27.2 A3.2,3.2 0 1,0 56,31.8 A2.4,2.4 0 0,1 56,27.2 Z" />
+        <!-- Ground line -->
+        <path android:fillColor="#FFFFFFFF" android:pathData="M30,74 H78 V77 H30 Z" />
+    </group>
+</vector>

@@ -1,0 +1,190 @@
+package com.jckfr.salah
+
+import android.Manifest
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+
+/** Four steps: welcome and language, location, the adhan's permission, and the phone block. */
+@Composable
+fun Onboarding(p: Prefs, version: Int, onChange: () -> Unit) {
+    val ctx = LocalContext.current
+    var step by rememberSaveable { mutableIntStateOf(0) }
+    val notif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { step = 3 }
+    val finish = { p.onboarded = true; onChange() }
+    val blockOn = remember(version) { Lock.serviceOn(ctx) }
+
+    Column(Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 24.dp)) {
+        Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            repeat(4) {
+                Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp))
+                    .background(if (it <= step) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant))
+            }
+        }
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 24.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            when (step) {
+                0 -> Welcome(p)
+                1 -> {
+                    Heading(R.string.ob_where, R.string.ob_where_body)
+                    LocationPicker(p, onChange)
+                    if (p.lat != null) Done(stringResource(R.string.ob_using, p.place.ifBlank { "%.3f, %.3f".format(p.lat, p.lng) }))
+                }
+                2 -> {
+                    Badge(Icons.Outlined.NotificationsActive)
+                    Heading(R.string.ob_adhan, R.string.ob_adhan_body)
+                }
+                else -> {
+                    Badge(Icons.Outlined.Lock)
+                    Heading(R.string.ob_block, R.string.ob_block_body)
+                    if (blockOn) Done(stringResource(R.string.ob_block_on)) else BlockSteps(ctx)
+                }
+            }
+        }
+        Column(Modifier.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Button(
+                onClick = {
+                    when (step) {
+                        2 -> if (Build.VERSION.SDK_INT >= 33 &&
+                            ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                        ) notif.launch(Manifest.permission.POST_NOTIFICATIONS) else step = 3
+                        3 -> finish()
+                        else -> step++
+                    }
+                },
+                Modifier.fillMaxWidth().height(52.dp), enabled = step != 1 || p.lat != null,
+            ) {
+                Text(stringResource(when (step) { 0 -> R.string.ob_start; 2 -> R.string.ob_allow; 3 -> R.string.ob_finish; else -> R.string.ob_continue }))
+            }
+            if (step >= 2 && !(step == 3 && blockOn)) TextButton(onClick = { if (step == 2) step = 3 else finish() }, Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.not_now))
+            }
+        }
+    }
+}
+
+@Composable
+private fun Welcome(p: Prefs) {
+    val ctx = LocalContext.current
+    Surface(color = Hero, shape = RoundedCornerShape(28.dp), modifier = Modifier.fillMaxWidth().height(240.dp)) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(painterResource(R.drawable.ic_launcher_fg), null, Modifier.size(260.dp), tint = OnHero)
+        }
+    }
+    Text(stringResource(R.string.app_name), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.displayMedium)
+    Text(stringResource(R.string.ob_welcome_body), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(stringResource(R.string.language), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant)
+    LanguagePicker(p) { (ctx as? Activity)?.recreate() }
+}
+
+/** Phone language, English or Arabic; recreating the activity applies it. */
+@Composable
+fun LanguagePicker(p: Prefs, onChange: () -> Unit) {
+    val options = listOf("" to stringResource(R.string.lang_system), "en" to "English", "ar" to "العربية")
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+        options.forEachIndexed { i, (v, label) ->
+            SegmentedButton(p.lang == v, { if (p.lang != v) { p.lang = v; onChange() } }, SegmentedButtonDefaults.itemShape(i, options.size)) {
+                Text(label, maxLines = 1)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Badge(icon: ImageVector) = Box(Modifier.size(64.dp).background(Hero, RoundedCornerShape(20.dp)), contentAlignment = Alignment.Center) {
+    Icon(icon, null, Modifier.size(28.dp), tint = OnHero)
+}
+
+@Composable
+private fun Heading(title: Int, body: Int) {
+    Text(stringResource(title), style = MaterialTheme.typography.headlineMedium)
+    Text(stringResource(body), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun Done(text: String) = Row(verticalAlignment = Alignment.CenterVertically) {
+    Icon(Icons.Filled.CheckCircle, null, tint = MaterialTheme.colorScheme.primary)
+    Text(text, Modifier.padding(start = 12.dp), style = MaterialTheme.typography.titleMedium)
+}
+
+/**
+ * Sideloaded apps on Android 13+ can't switch on an accessibility service until "Allow restricted settings"
+ * is ticked in App info, so the steps go there and back.
+ */
+@Composable
+private fun BlockSteps(ctx: Context) {
+    val steps = buildList<Pair<Int, () -> Unit>> {
+        add(R.string.ob_block_step1 to { Lock.openSettings(ctx) })
+        if (Build.VERSION.SDK_INT >= 33) add(R.string.ob_block_step2 to {
+            ctx.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", ctx.packageName, null)))
+        })
+        add(R.string.ob_block_step3 to { Lock.openSettings(ctx) })
+    }
+    Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)) {
+        Column(Modifier.padding(vertical = 8.dp)) {
+            steps.forEachIndexed { i, (text, open) ->
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(28.dp).background(MaterialTheme.colorScheme.secondaryContainer, CircleShape), contentAlignment = Alignment.Center) {
+                        Text("${i + 1}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                    }
+                    Text(stringResource(text), Modifier.weight(1f).padding(horizontal = 12.dp), style = MaterialTheme.typography.bodyMedium)
+                    FilledTonalButton(onClick = open) { Text(stringResource(R.string.open)) }
+                }
+            }
+        }
+    }
+}
