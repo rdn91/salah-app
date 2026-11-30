@@ -42,6 +42,25 @@ enum class Method(
     SINGAPORE(20.0, 18.0),
     TURKEY(18.0, 17.0, adj = intArrayOf(0, -7, 5, 4, 7, 0)),
     TEHRAN(17.7, 14.0, maghribAngle = 4.5, adj = IntArray(6)),
+    MOROCCO(19.0, 17.0, adj = IntArray(6));
+
+    companion object {
+        /** The method most of a country's mosques use, from its ISO region code (e.g. "LY"); MWL where none is known. */
+        fun forRegion(region: String?): Method = when (region) {
+            "US", "CA" -> ISNA
+            "EG", "LY", "SD", "SS", "SY", "LB", "IQ", "PS" -> EGYPT
+            "PK", "AF", "BD", "IN" -> KARACHI
+            "SA", "YE" -> UMM_AL_QURA
+            "AE" -> DUBAI
+            "QA" -> QATAR
+            "KW" -> KUWAIT
+            "SG", "MY", "ID", "BN" -> SINGAPORE
+            "TR" -> TURKEY
+            "IR" -> TEHRAN
+            "MA" -> MOROCCO
+            else -> MWL
+        }
+    }
 }
 
 /** Times for one day: fajr, sunrise, dhuhr, asr, maghrib, isha. */
@@ -49,6 +68,10 @@ data class DayTimes(val date: LocalDate, val times: List<ZonedDateTime>) {
     /** The five tracked prayers (no sunrise). */
     val prayers get() = listOf(times[0], times[2], times[3], times[4], times[5])
     val sunrise get() = times[1]
+
+    /** The same day with [minutes] added to each of the five prayers (sunrise stays). */
+    fun shifted(minutes: IntArray): DayTimes =
+        copy(times = times.mapIndexed { i, t -> if (i == 1) t else t.plusMinutes(minutes[if (i == 0) 0 else i - 1].toLong()) })
 
     /** Prayer whose time is running at [now]: -1 before Fajr, and after sunrise until Dhuhr (Fajr is over). */
     fun current(now: ZonedDateTime): Int =

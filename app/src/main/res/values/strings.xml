@@ -257,6 +257,7 @@
         <item>Singapore / Malaysia / Indonesia</item>
         <item>Turkey (Diyanet)</item>
         <item>Tehran</item>
+        <item>Morocco</item>
     </string-array>
     <string-array name="asr">
         <item>Standard (Shafi\'i, Maliki, Hanbali)</item>
@@ -277,4 +278,16 @@
         <item>Saud Al-Shuraim</item>
         <item>Abdurrahman As-Sudais</item>
     </string-array>
+    <string name="method_auto">Automatic: %1$s</string>
+    <string name="adjust_times">Adjust prayer times</string>
+    <string name="adjust_none">Match your mosque\'s timetable, minute by minute</string>
+    <string name="adjust_body">If your mosque calls the adhan a few minutes off from the app, add or take away minutes here.</string>
+    <string name="block_emergency">Emergency call</string>
+    <string name="ob_quran">Read the whole Quran</string>
+    <string name="ob_quran_body">Take on a challenge: read a little every day and finish the whole Quran. Salah keeps your place and reminds you each evening.</string>
+    <string name="ob_quran_30">30 days</string>
+    <string name="ob_quran_30_sub">About 20 pages a day, one juz</string>
+    <string name="ob_quran_90">90 days</string>
+    <string name="ob_quran_90_sub">About 7 pages a day</string>
+    <string name="ob_quran_on">Your %1$d-day challenge is set</string>
 </resources>

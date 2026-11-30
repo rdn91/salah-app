@@ -5,18 +5,26 @@ import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
-import android.os.Bundle
+import android.app.KeyguardManager
+import android.graphics.PixelFormat
+import android.view.View
+import android.view.WindowManager
+import android.widget.FrameLayout
+import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.savedstate.SavedStateRegistry
+import androidx.savedstate.SavedStateRegistryController
+import androidx.savedstate.SavedStateRegistryOwner
+import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import android.os.Handler
 import android.os.Looper
-import android.os.PowerManager
 import android.provider.Settings
 import android.telecom.TelecomManager
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityManager
-import androidx.activity.ComponentActivity
-import androidx.activity.OnBackPressedCallback
-import androidx.activity.SystemBarStyle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -26,8 +34,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -95,58 +101,101 @@ object Lock {
         try { ctx.startActivity(detail) } catch (_: Exception) { ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
     }
 
-    /** Puts the block screen up if a prayer is due, and keeps it up. The running accessibility service is what lets it start from the background. */
-    fun show(ctx: Context) {
-        LockService.watch()
-        val i = activePrayer(ctx)
-        if (i < 0 || !serviceOn(ctx) || inCall(ctx)) return
-        ctx.startActivity(Intent(ctx, LockActivity::class.java)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK).putExtra("prayer", i))
-    }
-
     /** Never cover a call, ringing included: some phones ring from a package that isn't the default dialer. */
-    private fun inCall(ctx: Context): Boolean {
+    fun inCall(ctx: Context): Boolean {
         val mode = ctx.getSystemService(AudioManager::class.java).mode
         return mode == AudioManager.MODE_RINGTONE || mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION
     }
 }
 
 /**
- * Watches which app comes to the foreground; nothing else is read. Any app but calls and Salah itself brings the block back,
- * and while a prayer is due it checks every [TICK_MS] too: Android can refuse a start just after Home is pressed.
+ * Draws the block as an accessibility overlay: a window above every app, the launcher and recents, so Home, Back and
+ * app switching can't leave it. It only goes when the prayer is logged, snoozed or over, and steps aside for calls,
+ * the phone's own lock screen and the dialer. Which app is in front is the only thing read.
  */
 class LockService : AccessibilityService() {
     private val handler = Handler(Looper.getMainLooper())
-    /** The app underneath; the shade and system dialogs float over it and don't count. */
+    /** The app underneath; the shade, keyboards, system dialogs and Salah's own windows float over it and don't count. */
     private var app: String? = null
     private var watching = false
+    private var overlay: View? = null
+    private var owner: OverlayOwner? = null
+    private var shown = -1
 
     private val tick = object : Runnable {
         override fun run() {
-            if (Lock.activePrayer(this@LockService) < 0) { watching = false; return }
-            val awake = getSystemService(PowerManager::class.java).isInteractive // never wake a sleeping screen over and over
-            if (awake && app?.let(::allowed) == false) Lock.show(this@LockService)
+            if (refresh() < 0) { watching = false; return }
             handler.postDelayed(this, TICK_MS)
         }
     }
 
     override fun onServiceConnected() { instance = this; start() }
 
-    override fun onDestroy() { instance = null; handler.removeCallbacks(tick); super.onDestroy() }
+    override fun onDestroy() { instance = null; handler.removeCallbacks(tick); hide(); super.onDestroy() }
 
     private fun start() { if (!watching) { watching = true; handler.post(tick) } }
 
     override fun onAccessibilityEvent(e: AccessibilityEvent) {
         if (e.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = e.packageName?.toString() ?: return
-        if (pkg in OVERLAYS) return
+        if (pkg in OVERLAYS || pkg == packageName || pkg == keyboard()) return
         app = pkg
-        if (!allowed(pkg)) Lock.show(this)
+        if (refresh() >= 0) start() // catches a due prayer even if its alarm came late or not at all
     }
 
-    private fun allowed(pkg: String) = pkg == packageName || pkg in ALLOWED ||
-        pkg == getSystemService(TelecomManager::class.java)?.defaultDialerPackage ||
-        pkg == Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)?.substringBefore('/')
+    /** Shows or hides the block to match the rules; returns the due prayer, or -1. */
+    private fun refresh(): Int {
+        val i = Lock.activePrayer(this)
+        val stepAside = Lock.inCall(this) || getSystemService(KeyguardManager::class.java).isKeyguardLocked || app?.let(::allowed) == true
+        if (i != shown || stepAside) hide()
+        if (i >= 0 && !stepAside && overlay == null) add(i)
+        return i
+    }
+
+    private fun add(prayer: Int) {
+        val ctx = localized()
+        val root = object : FrameLayout(ctx) {
+            override fun dispatchKeyEvent(e: KeyEvent): Boolean = when (e.keyCode) {
+                KeyEvent.KEYCODE_BACK -> true // the block stays until they choose
+                KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN -> if (AdhanService.playing) { stopAdhan(); true } else super.dispatchKeyEvent(e)
+                else -> super.dispatchKeyEvent(e)
+            }
+        }
+        val o = OverlayOwner().also { owner = it }
+        root.setViewTreeLifecycleOwner(o)
+        root.setViewTreeSavedStateRegistryOwner(o)
+        root.addView(ComposeView(ctx).apply {
+            setContent {
+                // Posted: the window can't be removed in the middle of its own click.
+                LockScreen(prayer, onPrayed = { stopAdhan(); handler.post(::refresh) }, onLater = { handler.post(::refresh) }, onEmergency = {
+                    startActivity(Intent(Intent.ACTION_DIAL).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    // A dialer brought back from the background sends no event, so note it here; leaving it brings the block back.
+                    app = getSystemService(TelecomManager::class.java)?.defaultDialerPackage
+                    handler.post(::refresh)
+                })
+            }
+        })
+        val lp = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            PixelFormat.OPAQUE,
+        )
+        getSystemService(WindowManager::class.java).addView(root, lp)
+        overlay = root; shown = prayer
+    }
+
+    private fun hide() {
+        overlay?.let { runCatching { getSystemService(WindowManager::class.java).removeView(it) } }
+        owner?.destroy()
+        overlay = null; owner = null; shown = -1
+    }
+
+    private fun stopAdhan() = stopService(Intent(this, AdhanService::class.java))
+
+    private fun keyboard() = Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)?.substringBefore('/')
+
+    private fun allowed(pkg: String) = pkg in ALLOWED || pkg == getSystemService(TelecomManager::class.java)?.defaultDialerPackage
 
     override fun onInterrupt() = Unit
 
@@ -154,7 +203,7 @@ class LockService : AccessibilityService() {
         private const val TICK_MS = 1500L
         private var instance: LockService? = null
         /** Called on the main thread whenever a block may be due. */
-        fun watch() { instance?.start() }
+        fun watch() { instance?.run { refresh(); start() } }
 
         private val OVERLAYS = setOf("android", "com.android.systemui")
         private val ALLOWED = setOf(
@@ -164,27 +213,14 @@ class LockService : AccessibilityService() {
     }
 }
 
-class LockActivity : ComponentActivity() {
-    override fun attachBaseContext(base: Context) = super.attachBaseContext(base.localized())
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge(SystemBarStyle.dark(android.graphics.Color.TRANSPARENT), SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() = Unit // the block stays until they choose
-        })
-        val prayer = intent.getIntExtra("prayer", 0).coerceIn(PRAYERS.indices)
-        setContent { LockScreen(prayer, onPrayed = { stopAdhan(); finish() }, onLater = ::finish) }
-    }
-
-    private fun stopAdhan() = stopService(Intent(this, AdhanService::class.java))
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        if ((keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) && AdhanService.playing) {
-            stopAdhan(); return true
-        }
-        return super.onKeyDown(keyCode, event)
-    }
+/** What Compose needs to run in a window that has no activity. */
+private class OverlayOwner : SavedStateRegistryOwner {
+    private val registry = LifecycleRegistry(this)
+    private val saved = SavedStateRegistryController.create(this)
+    override val lifecycle: Lifecycle get() = registry
+    override val savedStateRegistry: SavedStateRegistry get() = saved.savedStateRegistry
+    init { saved.performRestore(null); registry.currentState = Lifecycle.State.RESUMED }
+    fun destroy() { registry.currentState = Lifecycle.State.DESTROYED }
 }
 
 // The block screen is the icon itself: its deep green field and cream type, the same in light and dark mode.
@@ -195,7 +231,7 @@ private val LockColors = darkColorScheme(
 )
 
 @Composable
-private fun LockScreen(prayer: Int, onPrayed: () -> Unit, onLater: () -> Unit) {
+private fun LockScreen(prayer: Int, onPrayed: () -> Unit, onLater: () -> Unit, onEmergency: () -> Unit) {
     val ctx = LocalContext.current
     val p = remember { Prefs(ctx) }
     val dua = remember { LockContent.duas(ctx).random() }
@@ -254,6 +290,9 @@ private fun LockScreen(prayer: Int, onPrayed: () -> Unit, onLater: () -> Unit) {
                     Alarms.schedule(ctx) // comes back when the snooze ends, even if they never switch apps
                     onLater() // the adhan plays on
                 }, Modifier.fillMaxWidth().height(48.dp)) { Text(stringResource(R.string.remind_in, p.snoozeMin)) }
+                TextButton(onClick = onEmergency, Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.block_emergency), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
     } }

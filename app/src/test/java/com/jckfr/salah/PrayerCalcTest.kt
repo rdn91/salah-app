@@ -53,6 +53,22 @@ class PrayerCalcTest {
         assertEquals(oslo.times, oslo.times.sorted())
     }
 
+    @Test fun methodFollowsTheCountry() {
+        assertEquals(Method.EGYPT, Method.forRegion("LY"))
+        assertEquals(Method.UMM_AL_QURA, Method.forRegion("SA"))
+        assertEquals(Method.MWL, Method.forRegion("GB"))
+        assertEquals(Method.MWL, Method.forRegion(null))
+    }
+
+    @Test fun adjustmentsMoveOnlyTheirPrayer() {
+        val d = PrayerCalc.compute(LocalDate.of(2026, 11, 11), 32.8872, 13.1913, ZoneId.of("Africa/Tripoli"), Method.EGYPT, false)!!
+        val s = d.shifted(intArrayOf(0, 3, 0, -2, 0))
+        assertEquals(d.times[0], s.times[0])
+        assertEquals(d.sunrise, s.sunrise)
+        assertEquals(d.times[2].plusMinutes(3), s.prayers[1]) // Dhuhr +3
+        assertEquals(d.times[4].plusMinutes(-2), s.prayers[3]) // Maghrib -2
+    }
+
     @Test fun qiblaFromNewYork() {
         assertEquals(58.48, PrayerCalc.qibla(40.7128, -74.0059), 0.1)
     }

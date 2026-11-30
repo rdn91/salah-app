@@ -30,6 +30,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -61,6 +65,7 @@ import androidx.compose.material.icons.outlined.Snooze
 import androidx.compose.material.icons.outlined.Spa
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -224,6 +229,32 @@ private fun Item(icon: ImageVector, title: String, value: String? = null, alert:
 private fun Toggle(icon: ImageVector, title: String, sub: String?, on: Boolean, onChange: (Boolean) -> Unit) =
     Item(icon, title, sub, trailing = { Switch(on, onChange) }) { onChange(!on) }
 
+/** Minutes added to each prayer, -30..30, saved as they change. */
+@Composable
+private fun AdjustDialog(p: Prefs, onChange: () -> Unit, onClose: () -> Unit) {
+    val ctx = LocalContext.current
+    var v by remember { mutableStateOf(IntArray(5, p::adjust).toList()) }
+    val today = remember(v) { p.day(java.time.LocalDate.now())?.prayers }
+    AlertDialog(onDismissRequest = onClose, confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.close)) } },
+        title = { Text(stringResource(R.string.adjust_times)) }, text = {
+            Column {
+                Text(stringResource(R.string.adjust_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                v.forEachIndexed { i, n ->
+                    Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(ctx.prayerName(i), style = MaterialTheme.typography.titleMedium)
+                            today?.let { Text(ctx.hm(it[i]), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        }
+                        val set = { d: Int -> val m = (n + d).coerceIn(-30, 30); p.setAdjust(i, m); v = v.toMutableList().also { it[i] = m }; onChange() }
+                        OutlinedButton(onClick = { set(-1) }, Modifier.size(44.dp), contentPadding = PaddingValues(0.dp)) { Text("−") }
+                        Text("%+d".format(n), Modifier.width(52.dp), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+                        OutlinedButton(onClick = { set(1) }, Modifier.size(44.dp), contentPadding = PaddingValues(0.dp)) { Text("+") }
+                    }
+                }
+            }
+        })
+}
+
 /** Single-choice dialog; [extra] draws a trailing widget per option (e.g. a preview button). */
 @Composable
 private fun <T> Choose(title: String, options: List<Pair<T, String>>, selected: T, onPick: (T) -> Unit, onClose: () -> Unit, extra: (@Composable (T) -> Unit)? = null) {
@@ -271,7 +302,11 @@ fun SettingsScreen(p: Prefs, version: Int, bump: () -> Unit) {
         }
 
         Group(R.string.s_times) {
-            Item(Icons.Outlined.Calculate, stringResource(R.string.method), methods[p.method.ordinal]) { dialog = "method" }
+            Item(Icons.Outlined.Calculate, stringResource(R.string.method),
+                if (p.methodChoice == null) stringResource(R.string.method_auto, methods[p.method.ordinal]) else methods[p.method.ordinal]) { dialog = "method" }
+            Item(Icons.Outlined.Tune, stringResource(R.string.adjust_times),
+                (0..4).filter { p.adjust(it) != 0 }.joinToString(" · ") { "${ctx.prayerName(it)} %+d".format(p.adjust(it)) }
+                    .ifEmpty { stringResource(R.string.adjust_none) }) { dialog = "adjust" }
             Item(Icons.Outlined.WbSunny, stringResource(R.string.asr_time), asr[if (p.hanafi) 1 else 0]) { dialog = "asr" }
         }
 
@@ -327,7 +362,11 @@ fun SettingsScreen(p: Prefs, version: Int, bump: () -> Unit) {
         "location" -> AlertDialog(onDismissRequest = close, confirmButton = { TextButton(onClick = close) { Text(stringResource(R.string.close)) } },
             title = { Text(stringResource(R.string.location)) }, text = { Column(Modifier.verticalScroll(rememberScrollState())) { LocationPicker(p) { close(); bump() } } })
         "zone" -> ZoneDialog({ p.zone = it; bump() }, close)
-        "method" -> Choose(stringResource(R.string.method), Method.entries.map { it to methods[it.ordinal] }, p.method, { p.method = it; bump() }, close)
+        "method" -> Choose(stringResource(R.string.method),
+            listOf(null to stringResource(R.string.method_auto, methods[p.autoMethod.ordinal])) +
+                Method.entries.map { it to methods[it.ordinal] },
+            p.methodChoice, { p.methodChoice = it; Alarms.schedule(ctx); PrayerWidget.update(ctx); bump() }, close)
+        "adjust" -> AdjustDialog(p, { Alarms.schedule(ctx); PrayerWidget.update(ctx); bump() }, close)
         "asr" -> Choose(stringResource(R.string.asr_time), listOf(false to asr[0], true to asr[1]), p.hanafi, { p.hanafi = it; bump() }, close)
         "sound" -> SoundDialog(p.sound, soundNames, { p.sound = it; bump() }, close)
         "pre" -> Choose(stringResource(R.string.pre_reminder), listOf(0, 5, 10, 15, 20, 30).map { it to if (it == 0) stringResource(R.string.off) else minutes(it) },

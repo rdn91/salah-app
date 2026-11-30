@@ -13,11 +13,11 @@ No account, no ads, no tracking. Everything is calculated and stored on your pho
 
 ## What it does
 
-- **Prayer times** calculated on the phone, with 12 calculation methods, Standard or Hanafi Asr, and any time zone. Verified against aladhan.com to within 2 minutes.
+- **Prayer times** calculated on the phone. The calculation method is picked automatically from your country (for example Egyptian General Authority in Libya and Egypt, Umm al-Qura in Saudi Arabia, ISNA in North America), or choose one of 13 yourself. Standard or Hanafi Asr, any time zone, and **minute adjustments per prayer** to match your mosque's timetable exactly. Verified against aladhan.com to within 2 minutes.
 - **The full adhan, on time.** It plays through to the end on the alarm channel at full volume, and the screen stays on while it plays. Press power or a volume key to stop it.
-- **Phone block at prayer time.** A prayer screen comes up over every app, and comes straight back if you leave it, until you tap **I prayed**. **Remind me later** hides it for 10 minutes, then it returns. Calls always get through.
+- **Phone block at prayer time.** A prayer screen sits on top of every app, the home screen and the app switcher, so Home, Back and switching apps can't leave it. It only goes when you tap **I prayed** (which logs the prayer) or **Remind me later** (it comes back after 10 minutes). Calls always get through, and an **Emergency call** button opens the dialer.
 - **Prayer log.** Mark each prayer on time, late (with a reason), missed or excused. Includes streaks, a four-week grid, on-time rate per prayer and a calendar.
-- **Read the Quran cover to cover.** Pick a pace (30, 60 or 90 days) and Salah keeps your place, logs the ayahs you read each day, reminds you every day at the time you choose and lets you start again when you finish.
+- **Read the Quran cover to cover.** Onboarding offers a 30-day or 90-day challenge, or pick any pace (15 to 120 days) later. Salah keeps your place, logs the ayahs you read each day, reminds you every day at the time you choose and lets you start again when you finish.
 - **Quran reader** with the Uthmani text, Pickthall's English translation and recitation audio.
 - **Always in sight:** an always-on notification with the next prayer and a countdown, and a home-screen widget that onboarding offers to add.
 - **Qibla compass**, dark mode, and **English and Arabic**, following your phone or chosen in Settings.
@@ -42,7 +42,7 @@ Requires Android 8.0 or newer.
 | Location | To calculate prayer times for where you are. You can type a city instead. |
 | Notifications | For the adhan, the reminder before prayer, the daily Quran reminder and the next-prayer notification. |
 | Alarms (exact) | So the adhan starts on the minute, not a few minutes late. |
-| Accessibility service | Only for the phone block: it sees which app comes to the front, so the prayer screen can come back over it. It reads no screen content. You can leave it off and use everything else. |
+| Accessibility service | Only for the phone block: it draws the prayer screen above other apps and sees which app is in front, so calls and the dialer can get through. It reads no screen content. You can leave it off and use everything else. |
 | Internet | Only to stream Quran recitation audio. |
 | Wake lock | Keeps the screen on while the adhan plays, so only the power button stops it. |
 

@@ -289,6 +289,7 @@
         <item>سنغافورة / ماليزيا / إندونيسيا</item>
         <item>تركيا (ديانت)</item>
         <item>طهران</item>
+        <item>المغرب</item>
     </string-array>
     <string-array name="asr">
         <item>الجمهور (الشافعي، المالكي، الحنبلي)</item>
@@ -309,4 +310,16 @@
         <item>سعود الشريم</item>
         <item>عبد الرحمن السديس</item>
     </string-array>
+    <string name="method_auto">تلقائي: %1$s</string>
+    <string name="adjust_times">تعديل مواقيت الصلاة</string>
+    <string name="adjust_none">طابِق مواقيت مسجدك دقيقة بدقيقة</string>
+    <string name="adjust_body">إذا كان الأذان في مسجدك يختلف ببضع دقائق عن التطبيق، أضف الدقائق أو أنقصها هنا.</string>
+    <string name="block_emergency">مكالمة طوارئ</string>
+    <string name="ob_quran">اختم القرآن كاملًا</string>
+    <string name="ob_quran_body">ابدأ تحديًا: اقرأ قليلًا كل يوم حتى تختم القرآن كله. يحفظ التطبيق موضعك ويذكّرك كل مساء.</string>
+    <string name="ob_quran_30">٣٠ يومًا</string>
+    <string name="ob_quran_30_sub">نحو ٢٠ صفحة يوميًا، جزء كل يوم</string>
+    <string name="ob_quran_90">٩٠ يومًا</string>
+    <string name="ob_quran_90_sub">نحو ٧ صفحات يوميًا</string>
+    <string name="ob_quran_on">تم تحديد تحدي %1$d يومًا</string>
 </resources>

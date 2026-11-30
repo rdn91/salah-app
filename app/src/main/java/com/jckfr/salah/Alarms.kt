@@ -217,7 +217,7 @@ class AlarmReceiver : BroadcastReceiver() {
         val kind = intent.getIntExtra("kind", Alarms.ADHAN)
         if (kind == Alarms.READ) Alarms.remindQuran(ctx)
         else if (prayer in PRAYERS.indices && kind != Alarms.LOCK) alert(ctx, p, prayer, kind == Alarms.PRE, date, intent.getLongExtra("at", 0))
-        Lock.show(ctx)
+        LockService.watch() // puts the block up if a prayer is due
     }
 
     private fun alert(ctx: Context, p: Prefs, prayer: Int, pre: Boolean, date: LocalDate, at: Long) {

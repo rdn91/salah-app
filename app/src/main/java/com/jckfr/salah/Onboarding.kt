@@ -10,7 +10,9 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -60,7 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import android.widget.FrameLayout
 
-/** Five steps: welcome and language, location, the adhan's permission, the phone block, and the home screen widget. */
+/** Six steps: welcome and language, location, the adhan's permission, the phone block, a Quran challenge, and the home screen widget. */
 @Composable
 fun Onboarding(p: Prefs, version: Int, onChange: () -> Unit) {
     val ctx = LocalContext.current
@@ -70,10 +72,12 @@ fun Onboarding(p: Prefs, version: Int, onChange: () -> Unit) {
     val blockOn = remember(version) { Lock.serviceOn(ctx) }
     val widgetOn = remember(version) { PrayerWidget.added(ctx) }
     var pinFailed by rememberSaveable { mutableStateOf(false) }
+    var days by rememberSaveable { mutableIntStateOf(30) }
+    val reading = p.khatmPos >= 0
 
     Column(Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 24.dp)) {
         Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            repeat(5) {
+            repeat(6) {
                 Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp))
                     .background(if (it <= step) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant))
             }
@@ -98,6 +102,13 @@ fun Onboarding(p: Prefs, version: Int, onChange: () -> Unit) {
                     Heading(R.string.ob_block, R.string.ob_block_body)
                     if (blockOn) Done(stringResource(R.string.ob_block_on)) else BlockSteps(ctx)
                 }
+                4 -> {
+                    Badge(Icons.AutoMirrored.Outlined.MenuBook)
+                    Heading(R.string.ob_quran, R.string.ob_quran_body)
+                    if (reading) Done(stringResource(R.string.ob_quran_on, p.khatmDays))
+                    else listOf(Triple(30, R.string.ob_quran_30, R.string.ob_quran_30_sub), Triple(90, R.string.ob_quran_90, R.string.ob_quran_90_sub))
+                        .forEach { (d, title, sub) -> Pace(days == d, stringResource(title), stringResource(sub)) { days = d } }
+                }
                 else -> {
                     Badge(Icons.Outlined.Widgets)
                     Heading(R.string.ob_widget, R.string.ob_widget_body)
@@ -118,7 +129,8 @@ fun Onboarding(p: Prefs, version: Int, onChange: () -> Unit) {
                         2 -> if (Build.VERSION.SDK_INT >= 33 &&
                             ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
                         ) notif.launch(Manifest.permission.POST_NOTIFICATIONS) else step = 3
-                        4 -> if (widgetOn || pinFailed) finish() else pinFailed = !PrayerWidget.requestPin(ctx)
+                        4 -> { if (!reading) { p.khatmDays = days; p.khatmPos = 0; Alarms.schedule(ctx) }; step = 5 }
+                        5 -> if (widgetOn || pinFailed) finish() else pinFailed = !PrayerWidget.requestPin(ctx)
                         else -> step++
                     }
                 },
@@ -127,12 +139,13 @@ fun Onboarding(p: Prefs, version: Int, onChange: () -> Unit) {
                 Text(stringResource(when {
                     step == 0 -> R.string.ob_start
                     step == 2 -> R.string.ob_allow
-                    step == 4 && !widgetOn && !pinFailed -> R.string.ob_add_widget
-                    step == 4 -> R.string.ob_finish
+                    step == 4 && !reading -> R.string.khatm_start
+                    step == 5 && !widgetOn && !pinFailed -> R.string.ob_add_widget
+                    step == 5 -> R.string.ob_finish
                     else -> R.string.ob_continue
                 }))
             }
-            if (step >= 2 && !(step == 3 && blockOn) && !(step == 4 && (widgetOn || pinFailed))) TextButton(onClick = { if (step == 4) finish() else step++ }, Modifier.fillMaxWidth()) {
+            if (step >= 2 && !(step == 3 && blockOn) && !(step == 4 && reading) && !(step == 5 && (widgetOn || pinFailed))) TextButton(onClick = { if (step == 5) finish() else step++ }, Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.not_now))
             }
         }
@@ -163,6 +176,22 @@ fun LanguagePicker(p: Prefs, onChange: () -> Unit) {
             SegmentedButton(p.lang == v, { if (p.lang != v) { p.lang = v; onChange() } }, SegmentedButtonDefaults.itemShape(i, options.size)) {
                 Text(label, maxLines = 1)
             }
+        }
+    }
+}
+
+/** One reading pace to pick, highlighted when chosen. */
+@Composable
+private fun Pace(selected: Boolean, title: String, sub: String, onClick: () -> Unit) {
+    Card(onClick, Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest),
+        border = if (selected) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null) {
+        Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleLarge)
+                Text(sub, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (selected) Icon(Icons.Filled.CheckCircle, null, tint = MaterialTheme.colorScheme.primary)
         }
     }
 }

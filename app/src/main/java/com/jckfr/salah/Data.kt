@@ -19,9 +19,15 @@ class Prefs(ctx: Context) {
     var lat: Double? get() = dbl("lat"); set(v) = sp.edit().putLong("lat", v!!.toBits()).apply()
     var lng: Double? get() = dbl("lng"); set(v) = sp.edit().putLong("lng", v!!.toBits()).apply()
     var place: String get() = sp.getString("place", "") ?: ""; set(v) = sp.edit().putString("place", v).apply()
-    var method: Method
-        get() = runCatching { Method.valueOf(sp.getString("method", "")!!) }.getOrDefault(Method.MWL)
-        set(v) = sp.edit().putString("method", v.name).apply()
+    /** The method picked in Settings; null = automatic, from the country of the location's time zone. */
+    var methodChoice: Method?
+        get() = runCatching { Method.valueOf(sp.getString("method", "")!!) }.getOrNull()
+        set(v) = sp.edit().putString("method", v?.name ?: "").apply()
+    val autoMethod: Method get() = Method.forRegion(runCatching { android.icu.util.TimeZone.getRegion(zoneId().id) }.getOrNull())
+    val method: Method get() = methodChoice ?: autoMethod
+    /** Minutes added to each of the five prayers, to match the local mosque's timetable. */
+    fun adjust(i: Int) = sp.getInt("adjust_$i", 0)
+    fun setAdjust(i: Int, min: Int) = sp.edit().putInt("adjust_$i", min).apply()
     var hanafi: Boolean get() = sp.getBoolean("hanafi", false); set(v) = sp.edit().putBoolean("hanafi", v).apply()
     /** "system" | "light" | "dark" */
     var theme: String get() = sp.getString("theme", "system")!!; set(v) = sp.edit().putString("theme", v).apply()
@@ -71,7 +77,7 @@ class Prefs(ctx: Context) {
     }
 
     fun day(date: LocalDate): DayTimes? {
-        return PrayerCalc.compute(date, lat ?: return null, lng ?: return null, zoneId(), method, hanafi)
+        return PrayerCalc.compute(date, lat ?: return null, lng ?: return null, zoneId(), method, hanafi)?.shifted(IntArray(5, ::adjust))
     }
 
     /** Next prayer strictly after [now], looking into tomorrow. */
